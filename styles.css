@@ -4,7 +4,7 @@
 :root {
   /* Surfaces */
   --surface: #ffffff;
-  --surface-secondary: #fafafa;
+  --surface-secondary: #f5f6f8;
   --surface-backdrop: #e5e5e5;
 
   /* Borders */
@@ -532,8 +532,7 @@ html[data-token-target="web"] { --text-default: var(--text-web-default); }
 }
 
 /* On --surface-secondary, point --hover-bg and --active-bg at the flat secondary interaction tokens. */
-:is(.ui-menu, .ui-button-secondary, .ticket-field, .ticket-select, [data-panel="Dashboard"] aside),
-.dark .dark\:bg-surface-secondary {
+:is(.ui-menu, .ui-button-secondary, .ticket-field, .ticket-select, [data-panel="Dashboard"] aside, input.bg-surface-secondary) {
   --hover-bg: var(--hover-bg-secondary);
   --active-bg: var(--active-bg-secondary);
 }
