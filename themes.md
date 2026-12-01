@@ -44,7 +44,7 @@ The default theme. It applies whenever no `data-theme` is set. Dark mode uses a 
 :root {
   /* Surfaces */
   --surface: #ffffff;
-  --surface-secondary: #f5f6f8;
+  --surface-secondary: #f7f7f7;
   --surface-backdrop: #e5e5e5;
 
   /* Borders */
@@ -267,7 +267,7 @@ Normal Light uses softer `#d9d9d9` borders (`#f0f0f0` subtle) and lighter `#f2f2
 [data-theme="normal"] {
   /* Surfaces */
   --surface: #ffffff;
-  --surface-secondary: #f5f6f8;
+  --surface-secondary: #f7f7f7;
   --surface-backdrop: #e5e5e5;
 
   /* Borders */
