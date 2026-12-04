@@ -54,9 +54,9 @@ The default theme. It applies whenever no `data-theme` is set. Dark mode uses a 
   --border-width: 1px;
 
   /* Text */
-  --text-default: #0a0a0a;
-  --text-web-default: #0a0a0a;
-  --text-secondary: #717171;
+  --text-default: #262521;
+  --text-web-default: #262521;
+  --text-secondary: #787773;
   --text-muted: #c2c2c2;
   --text-positive: #0b9981;
   --text-negative: #f23645;
@@ -277,9 +277,9 @@ Normal Light uses softer `#d9d9d9` borders (`#f0f0f0` subtle) and lighter `#f2f2
   --border-width: 1px;
 
   /* Text */
-  --text-default: #0a0a0a;
-  --text-web-default: #0a0a0a;
-  --text-secondary: #717171;
+  --text-default: #262521;
+  --text-web-default: #262521;
+  --text-secondary: #787773;
   --text-muted: #c2c2c2;
   --text-positive: #0b9981;
   --text-negative: #f23645;
