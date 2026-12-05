@@ -2,13 +2,13 @@
 
 The Aeris design system for the **Platform (native desktop app)** only: every token it uses, its value in both themes, and the rules for using them. Everything in this file applies to the platform. Do not use it for the website: the website has its own file, `website-CSS.md`.
 
-This file is generated from `CSS.md`, the shared specification. Do not edit it by hand: change `CSS.md` and regenerate.
+This file follows `CSS.md`, the shared specification. When `CSS.md` changes, update this file and its CSS to match.
 
 ## Changing the design system
 
 - Values the user supplies are the source of truth. Apply them exactly as given, keeping token
   names and values; don't rewrite or supplement them.
-- Change `CSS.md` first; this file and the CSS at the end of it are regenerated from it.
+- Change `CSS.md` first, then update this file and the CSS at the end of it to match.
 - Design system changes are made in this repository only; no other repository needs an update.
 
 ## How to read this file
@@ -194,30 +194,18 @@ This file is generated from `CSS.md`, the shared specification. Do not edit it b
 |---|---|---|
 | `--radius-xs` | `1px` | Chart bar tops. |
 | `--radius-sm` | `2px` | Small chart marks. Not used on candles: candle bodies are square. |
-| `--radius-md` | `3px` | Every control: buttons, chips, tabs, inputs, segmented controls, menu rows. |
+| `--radius-df` | `3px` | The default radius. Use it almost everywhere: buttons, inputs, chips, segmented controls, menu rows. |
 | `--radius-lg` | `4px` | Inner tiles, chart tiles, inset windows. |
 | `--radius-xl` | `6px` | Cards, panels, menus, dialogs, product windows. |
 | `--radius-2xl` | `10px` | Hero product frame. |
-| `--radius-full` | `9999px` | Pills and toggle tracks. |
+| `--radius-full` | `9999px` | Pills, toggle tracks, and track tabs (the track and each tab). |
 | `--radius-circle` | `50%` | Dots, avatars, round icons. |
 
-### Typography (same in both themes)
-
-| Token | Value | Use |
-|---|---|---|
-| `--font-sans` | `"TWK Lausanne", sans-serif` | Body and UI text. |
-| `--font-mono` | `"Geist Mono", monospace` | Numbers, code, tickers, timestamps. |
-| `--font-weight-normal` | `400` | Body text. |
-| `--font-weight-emphasis` | `700` | Emphasis. |
-| `--font-weight-strong` | `700` | Strong emphasis. |
-| `--font-feature-tabular-numerals` | `"tnum"` | Enable on numbers that change in place (prices, timers). |
-
-Fonts: TWK Lausanne 400 and 700 (`woff2`) and Geist Mono 400, 500 and 700 (`ttf`), all
-`font-display: swap`.
+Typography is not part of the platform CSS: the app sets its own fonts.
 
 ## Buttons
 
-Six variants, and no others. All share: `border-width` border, `radius-md` corners, a 150ms color
+Six variants, and no others. All share: `border-width` border, `radius-df` corners, a 150ms color
 transition, no shadow, `ring-primary` border on keyboard focus. A disabled button has a transparent
 border, `disabled-bg` fill and `text-tertiary` text, and ignores the pointer (accent and danger use
 their own disabled tokens, below).
@@ -241,15 +229,14 @@ Sizes (height, horizontal padding, text size):
 | `icon-sm` / `icon` / `icon-lg` | 24 / 28 / 32px square | none | none |
 
 Segmented controls (billing switch, theme switch) are not buttons: a `border-primary` frame with
-4px padding at `radius-md`; the selected segment is `surface-control` with `text-primary` text, the
+4px padding at `radius-df`; the selected segment is `surface-control` with `text-primary` text, the
 others `text-dim`, turning `text-primary` on hover.
 
 ## Order book and footprint
 
 The order book and the footprint chart are built the same way. They share one bar configuration and
-the same text token. Only sizing differs (see "What may differ"). This covers every order book and
-footprint in the app: the order book component (the depth ladder panel), the order book indicator on
-the chart, the footprint chart, and any other depth or volume bars added later.
+the same text token. Only sizing differs (see "What may differ"). This covers every order book (the
+panel and the chart indicator) and every footprint chart in the app.
 
 There are no order book or footprint tokens. Every part uses an existing token, chosen per theme
 where noted.
@@ -286,7 +273,7 @@ line). Nothing else: colours, opacity, borders, corners, gaps and text tokens st
 ## Base rules
 
 - `box-sizing: border-box` everywhere.
-- Page background `surface-primary`, body font `font-sans` at `font-weight-normal`, antialiased.
+- Page background `surface-primary`, body text `text-default`, antialiased.
 - Focus: `:focus-visible` draws a 1px `ring-primary` outline inset by 1px.
 - Text selection: `accent` at 30% opacity.
 - Unstyled form fields: `border-secondary` border on `surface-secondary`, placeholder
@@ -300,9 +287,10 @@ The complete platform stylesheet: tokens, base rules, buttons, and the order boo
 ```css
 /* ======================================================================
    AERIS DESIGN SYSTEM: PLATFORM CSS (native desktop app only)
-   Generated from CSS.md. Do not use this file on the website: use the Website CSS.
-   Contents: tokens, base rules, buttons, and the order book and footprint style, which every
-   order book (component and indicator) and every footprint chart in the app uses.
+   Follows CSS.md. Do not use this file on the website: use the Website CSS.
+   Contents: tokens (no typography: the app sets its own fonts), base rules, buttons, and the
+   order book and footprint style, which every order book (component and indicator) and every
+   footprint chart in the app uses.
    ====================================================================== */
 
 :root {
@@ -407,20 +395,12 @@ The complete platform stylesheet: tokens, base rules, buttons, and the order boo
   /* Radius */
   --radius-xs: 1px;
   --radius-sm: 2px;
-  --radius-md: 3px;
+  --radius-df: 3px;
   --radius-lg: 4px;
   --radius-xl: 6px;
   --radius-2xl: 10px;
   --radius-full: 9999px;
   --radius-circle: 50%;
-
-  /* Typography */
-  --font-sans: "TWK Lausanne", sans-serif;
-  --font-mono: "Geist Mono", monospace;
-  --font-weight-normal: 400;
-  --font-weight-emphasis: 700;
-  --font-weight-strong: 700;
-  --font-feature-tabular-numerals: "tnum";
 }
 
 .dark {
@@ -500,8 +480,6 @@ The complete platform stylesheet: tokens, base rules, buttons, and the order boo
 body {
   background: var(--surface-primary);
   color: var(--text-default);
-  font-family: var(--font-sans);
-  font-weight: var(--font-weight-normal);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -524,9 +502,8 @@ html { scrollbar-width: thin; scrollbar-color: var(--text-secondary) var(--surfa
   height: 28px;
   padding: 0 10px;
   border: var(--border-width) solid transparent;
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-df);
   font-size: 14px;
-  font-weight: var(--font-weight-normal);
   line-height: 16px;
   white-space: nowrap;
   user-select: none;
@@ -577,7 +554,7 @@ html { scrollbar-width: thin; scrollbar-color: var(--text-secondary) var(--surfa
    indicator) and every footprint chart in the desktop app. Both share the bar rules below; only
    sizing (row height, padding, font size, bar anchor) may differ. No order book or footprint tokens.
    Markup:
-     .order-book > [data-book-side="ask" | "bid"] > row; each row holds .book-bar (depth bar, width
+     .order-book > [data-book-side="ask" | "bid"] > row; each row holds .book-bar (the bar, width
        from the running total), .book-price, .book-size and .book-total. Asks are listed bottom-up.
      .footprint > row (one per price) > [data-book-side="ask"] (sell cell) + [data-book-side="bid"]
        (buy cell); each cell holds .book-bar (width from its volume) and the volume number. */
@@ -594,7 +571,7 @@ html { scrollbar-width: thin; scrollbar-color: var(--text-secondary) var(--surfa
 .dark :is(.order-book, .footprint) [data-book-side="ask"] .book-bar::before { background: var(--negative); }
 
 /* Order book: sizing and text. Bars anchor on the right edge; 2px gap between bars. */
-.order-book [data-book-side] > * { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: center; height: 24px; padding: 0 12px; font-feature-settings: var(--font-feature-tabular-numerals); }
+.order-book [data-book-side] > * { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: center; height: 24px; padding: 0 12px; font-variant-numeric: tabular-nums; }
 .order-book .book-price, .order-book .book-size, .order-book .book-total { position: relative; }
 .order-book .book-size, .order-book .book-total { text-align: right; }
 .order-book .book-bar { top: 1px; bottom: 1px; right: 0; transition: width 300ms; }
@@ -608,7 +585,7 @@ html { scrollbar-width: thin; scrollbar-color: var(--text-secondary) var(--surfa
 
 /* Footprint: sizing and text. Sell bars anchor on the centre line from the left cell, buy bars from
    the right cell; 2px gap between rows and cells. Every number is --text-primary, no opacity. */
-.footprint { color: var(--text-primary); font-feature-settings: var(--font-feature-tabular-numerals); }
+.footprint { color: var(--text-primary); font-variant-numeric: tabular-nums; }
 .footprint > * { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; height: 20px; margin-bottom: 2px; }
 .footprint [data-book-side] { position: relative; display: flex; align-items: center; }
 .footprint [data-book-side] > :not(.book-bar) { position: relative; }

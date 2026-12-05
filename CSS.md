@@ -204,14 +204,16 @@ When this file and the CSS disagree, this file wins: fix the CSS. Change both in
 |---|---|---|
 | `--radius-xs` | `1px` | Chart bar tops. |
 | `--radius-sm` | `2px` | Small chart marks. Not used on candles: candle bodies are square. |
-| `--radius-md` | `3px` | Every control: buttons, chips, tabs, inputs, segmented controls, menu rows. |
+| `--radius-df` | `3px` | The default radius. Use it almost everywhere: buttons, inputs, chips, segmented controls, menu rows. |
 | `--radius-lg` | `4px` | Inner tiles, chart tiles, inset windows. |
 | `--radius-xl` | `6px` | Cards, panels, menus, dialogs, product windows. |
 | `--radius-2xl` | `10px` | Hero product frame. |
-| `--radius-full` | `9999px` | Pills and toggle tracks. |
+| `--radius-full` | `9999px` | Pills, toggle tracks, and track tabs (the track and each tab). |
 | `--radius-circle` | `50%` | Dots, avatars, round icons. |
 
-### Typography (same in both themes)
+### Typography (website only, same in both themes)
+
+Typography tokens belong to the website CSS only. The platform sets its own fonts and does not use them.
 
 | Token | Value | Use |
 |---|---|---|
@@ -228,7 +230,7 @@ for the brand wordmark only.
 
 ## Buttons
 
-Six variants, and no others. All share: `border-width` border, `radius-md` corners, a 150ms color
+Six variants, and no others. All share: `border-width` border, `radius-df` corners, a 150ms color
 transition, no shadow, `ring-primary` border on keyboard focus. A disabled button has a transparent
 border, `disabled-bg` fill and `text-tertiary` text, and ignores the pointer (accent and danger use
 their own disabled tokens, below).
@@ -252,15 +254,14 @@ Sizes (height, horizontal padding, text size):
 | `icon-sm` / `icon` / `icon-lg` | 24 / 28 / 32px square | none | none |
 
 Segmented controls (billing switch, theme switch) are not buttons: a `border-primary` frame with
-4px padding at `radius-md`; the selected segment is `surface-control` with `text-primary` text, the
+4px padding at `radius-df`; the selected segment is `surface-control` with `text-primary` text, the
 others `text-dim`, turning `text-primary` on hover.
 
 ## Order book and footprint
 
 The order book and the footprint chart are built the same way. They share one bar configuration and
-the same text token. Only sizing differs (see "What may differ"). This covers every order book and
-footprint in the platform: the order book component (the depth ladder panel), the order book indicator
-on the chart, the footprint chart, and any other depth or volume bars added later. The website's order
+the same text token. Only sizing differs (see "What may differ"). This covers every order book (the
+panel and the chart indicator) and every footprint chart in the platform. The website's order
 books are hard-coded in the website and are not part of this system.
 
 There are no order book or footprint tokens. Every part uses an existing token, chosen per theme
@@ -298,12 +299,12 @@ line). Nothing else: colours, opacity, borders, corners, gaps and text tokens st
 ## Base rules
 
 - `box-sizing: border-box` everywhere.
-- Page background `surface-primary`, body font `font-sans` at `font-weight-normal`, antialiased.
+- Page background `surface-primary`, antialiased. On the website, body font `font-sans` at `font-weight-normal`.
 - Focus: `:focus-visible` draws a 1px `ring-primary` outline inset by 1px.
 - Text selection: `accent` at 30% opacity.
 - Unstyled form fields: `border-secondary` border on `surface-secondary`, placeholder
   `text-secondary`, `ring-primary` focus. The website's styled fields (`.af-field`) sit on
-  `surface-primary` with a `border-primary` edge at `radius-md`.
+  `surface-primary` with a `border-primary` edge at `radius-df`.
 - Scrollbars: thin, `text-secondary` thumb on a `surface-primary` track, `radius-full` thumb.
 
 ## Where this is implemented

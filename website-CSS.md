@@ -2,13 +2,13 @@
 
 The Aeris design system for the **Website (website and landing pages)** only: every token it uses, its value in both themes, and the rules for using them. Everything in this file applies to the website. Do not use it for the platform: the platform has its own file, `platform-CSS.md`.
 
-This file is generated from `CSS.md`, the shared specification. Do not edit it by hand: change `CSS.md` and regenerate.
+This file follows `CSS.md`, the shared specification. When `CSS.md` changes, update this file and its CSS to match.
 
 ## Changing the design system
 
 - Values the user supplies are the source of truth. Apply them exactly as given, keeping token
   names and values; don't rewrite or supplement them.
-- Change `CSS.md` first; this file and the CSS at the end of it are regenerated from it.
+- Change `CSS.md` first, then update this file and the CSS at the end of it to match.
 - Design system changes are made in this repository only; no other repository needs an update.
 
 ## How to read this file
@@ -189,11 +189,11 @@ This file is generated from `CSS.md`, the shared specification. Do not edit it b
 |---|---|---|
 | `--radius-xs` | `1px` | Chart bar tops. |
 | `--radius-sm` | `2px` | Small chart marks. Not used on candles: candle bodies are square. |
-| `--radius-md` | `3px` | Every control: buttons, chips, tabs, inputs, segmented controls, menu rows. |
+| `--radius-df` | `3px` | The default radius. Use it almost everywhere: buttons, inputs, chips, segmented controls, menu rows. |
 | `--radius-lg` | `4px` | Inner tiles, chart tiles, inset windows. |
 | `--radius-xl` | `6px` | Cards, panels, menus, dialogs, product windows. |
 | `--radius-2xl` | `10px` | Hero product frame. |
-| `--radius-full` | `9999px` | Pills and toggle tracks. |
+| `--radius-full` | `9999px` | Pills, toggle tracks, and track tabs (the track and each tab). |
 | `--radius-circle` | `50%` | Dots, avatars, round icons. |
 
 ### Typography (same in both themes)
@@ -213,7 +213,7 @@ for the brand wordmark only.
 
 ## Buttons
 
-Six variants, and no others. All share: `border-width` border, `radius-md` corners, a 150ms color
+Six variants, and no others. All share: `border-width` border, `radius-df` corners, a 150ms color
 transition, no shadow, `ring-primary` border on keyboard focus. A disabled button has a transparent
 border, `disabled-bg` fill and `text-tertiary` text, and ignores the pointer (accent and danger use
 their own disabled tokens, below).
@@ -237,7 +237,7 @@ Sizes (height, horizontal padding, text size):
 | `icon-sm` / `icon` / `icon-lg` | 24 / 28 / 32px square | none | none |
 
 Segmented controls (billing switch, theme switch) are not buttons: a `border-primary` frame with
-4px padding at `radius-md`; the selected segment is `surface-control` with `text-primary` text, the
+4px padding at `radius-df`; the selected segment is `surface-control` with `text-primary` text, the
 others `text-dim`, turning `text-primary` on hover.
 
 ## Base rules
@@ -248,7 +248,7 @@ others `text-dim`, turning `text-primary` on hover.
 - Text selection: `accent` at 30% opacity.
 - Unstyled form fields: `border-secondary` border on `surface-secondary`, placeholder
   `text-secondary`, `ring-primary` focus. The website's styled fields (`.af-field`) sit on
-  `surface-primary` with a `border-primary` edge at `radius-md`.
+  `surface-primary` with a `border-primary` edge at `radius-df`.
 - Scrollbars: thin, `text-secondary` thumb on a `surface-primary` track, `radius-full` thumb.
 
 ## Where this is implemented
@@ -268,7 +268,7 @@ The complete website stylesheet: tokens, base rules and buttons. Copy it as is.
 ```css
 /* ======================================================================
    AERIS DESIGN SYSTEM: WEBSITE CSS (website and landing pages only)
-   Generated from CSS.md. Do not use this file in the desktop app: use the Platform CSS.
+   Follows CSS.md. Do not use this file in the desktop app: use the Platform CSS.
    Contents: tokens (without the native-only --surface-backdrop, --text-default and --button-fill*), base rules and buttons.
    The website's order books are hard-coded in the website and are not part of this file.
    ====================================================================== */
@@ -366,7 +366,7 @@ The complete website stylesheet: tokens, base rules and buttons. Copy it as is.
   /* Radius */
   --radius-xs: 1px;
   --radius-sm: 2px;
-  --radius-md: 3px;
+  --radius-df: 3px;
   --radius-lg: 4px;
   --radius-xl: 6px;
   --radius-2xl: 10px;
@@ -474,7 +474,7 @@ html { scrollbar-width: thin; scrollbar-color: var(--text-secondary) var(--surfa
   height: 28px;
   padding: 0 10px;
   border: var(--border-width) solid transparent;
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-df);
   font-size: 14px;
   font-weight: var(--font-weight-normal);
   line-height: 16px;
