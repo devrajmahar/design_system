@@ -226,9 +226,8 @@ html{--lightningcss-light:initial;--lightningcss-dark: ;color-scheme:light;scrol
   #editor .editor-token-map { display: none; }
 }
 
-/* Trading panel (order-entry ticket). Buy and sell are actions (CSS.md rule 13): a market buy is the
-   accent button and a market sell the danger button. Resting buys use --accent-subtle with --accent text,
-   resting sells --negative-subtle with --text-negative. */
+/* Trading panel (order-entry ticket). One order-type picker, then two buttons: Buy (accent) and
+   Sell (danger), as in CSS.md rule 13. Cancel all and Flatten are default buttons. */
 .ticket {
   display: grid;
   gap: 4px;
@@ -323,18 +322,40 @@ html{--lightningcss-light:initial;--lightningcss-dark: ;color-scheme:light;scrol
 .ticket-check { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
 .ticket input[type="checkbox"],
 .ticket input[type="radio"] { width: 12px; height: 12px; margin: 0; accent-color: var(--accent); }
-.ticket-orders { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin-top: 4px; }
-.ticket-side-label {
-  padding: 2px 0;
-  color: var(--text-secondary);
-  font-size: 11px;
-  font-weight: 400;
-  letter-spacing: 0.04em;
-  text-align: center;
-  text-transform: uppercase;
+/* Two equal columns: Broker / Account, Cancel all / Flatten. */
+.ticket-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+.ticket-pair > .button { width: 100%; }
+/* Order type: a segmented control (CSS.md, Buttons): --border-primary frame, 4px padding, --radius-md;
+   the selected segment is --surface-control with --text-primary, the others --text-dim, turning
+   --text-primary on hover. */
+.ticket-types {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2px;
+  padding: 4px;
+  border: var(--border-width) solid var(--border-primary);
+  border-radius: var(--radius-md);
 }
+.ticket-types button {
+  height: 20px;
+  border-radius: var(--radius-sm);
+  color: var(--text-dim);
+  font: inherit;
+  cursor: pointer;
+  transition: color 150ms, background-color 150ms;
+}
+.ticket-types button:hover { color: var(--text-primary); }
+.ticket-types button[aria-checked="true"] { background: var(--surface-control); color: var(--text-primary); }
+.ticket-types button:focus-visible { outline: var(--border-width) solid var(--ring-primary); outline-offset: calc(var(--border-width) * -1); }
+.ticket-field[hidden] { display: none; }
+.ticket-quick button { width: auto; padding: 0 4px; color: var(--text-secondary); font-size: 11px; }
+/* Buy and Sell: the only two order buttons. Each says what it will send (side, quantity, type, price). */
+.ticket-submit { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; margin-top: 4px; }
 .ticket-btn {
-  height: 28px;
+  display: grid;
+  place-content: center;
+  gap: 2px;
+  height: 40px;
   border: var(--border-width) solid transparent;
   border-radius: var(--radius-md);
   font: inherit;
@@ -342,24 +363,17 @@ html{--lightningcss-light:initial;--lightningcss-dark: ;color-scheme:light;scrol
   cursor: pointer;
   transition: color 150ms, background-color 150ms, border-color 150ms;
 }
+.ticket-btn small { font-size: 11px; line-height: 12px; opacity: 0.8; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .ticket-btn:focus-visible { border-color: var(--ring-primary); outline: none; }
 .ticket-btn:disabled { border-color: transparent; background: var(--disabled-bg); color: var(--text-tertiary); cursor: default; }
-/* Market buy = accent button: hover --accent-hover, press --accent-active. */
+/* Buy = accent button: hover --accent-hover, press --accent-active. */
 .ticket-btn--buy { background: var(--accent); color: var(--text-inverse); }
 .ticket-btn--buy:hover { background: var(--accent-hover); }
 .ticket-btn--buy:active { background: var(--accent-active); }
-/* Market sell = danger button. */
+/* Sell = danger button. */
 .ticket-btn--sell { background: var(--danger); color: var(--danger-foreground); }
 .ticket-btn--sell:hover,
 .ticket-btn--sell:active { background: var(--danger-hover); }
-.ticket-btn--buy-subtle { background: var(--accent-subtle); color: var(--accent); }
-.ticket-btn--sell-subtle { background: var(--negative-subtle); color: var(--text-negative); }
-.ticket-btn--cancel { background: var(--danger); color: var(--danger-foreground); }
-.ticket-btn--cancel:hover,
-.ticket-btn--cancel:active { background: var(--danger-hover); }
-.ticket-btn--flat { background: var(--warning); color: var(--warning-foreground); }
-.ticket-btn--flat:hover,
-.ticket-btn--flat:active { background: var(--warning-hover); }
 .ticket-divider { height: var(--border-width); margin: 4px 0; background: var(--border-divider); }
 .ticket-oco-row { display: flex; align-items: center; justify-content: space-between; padding: 2px; font-weight: var(--font-weight-normal); }
 .ticket-switch {
