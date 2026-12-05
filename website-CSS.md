@@ -250,8 +250,8 @@ One style for every order book on the website: landing-page heroes, feature sect
 
 | Part | Style |
 |---|---|
-| Bid bar | gradient from `positive-subtle` (outer tip, left) to `positive` (anchored end, right), `border-width` border in `positive`, square corners (no radius) |
-| Ask bar | gradient from `negative-subtle` (outer tip, left) to the ask colour (anchored end, right), `border-width` border in the ask colour; the ask colour is `#ffacbf` in the light theme and `negative` in the dark theme, square corners (no radius) |
+| Bid bar | gradient from `positive-subtle` (outer tip, left) to `positive` (anchored end, right), no border, square corners (no radius) |
+| Ask bar | gradient from `negative-subtle` (outer tip, left) to the ask colour (anchored end, right), no border; the ask colour is `#ffacbf` in the light theme and `negative` in the dark theme, square corners (no radius) |
 | Size text | `text-primary` |
 | Muted cell | opacity 0.45 |
 | Price text | `text-secondary` |
@@ -550,9 +550,7 @@ html { scrollbar-width: thin; scrollbar-color: var(--text-secondary) var(--surfa
 .order-book [data-book-side] > * { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: center; height: 24px; padding: 0 12px; font-feature-settings: var(--font-feature-tabular-numerals); }
 .order-book .book-price, .order-book .book-size, .order-book .book-total { position: relative; }
 .order-book .book-size, .order-book .book-total { text-align: right; }
-.order-book .book-bar { position: absolute; top: 1px; bottom: 1px; right: 0; border: var(--border-width) solid; transition: width 300ms; } /* square corners; 2px gap between bars */
-.order-book [data-book-side="bid"] .book-bar { border-color: var(--positive); }
-.order-book [data-book-side="ask"] .book-bar { border-color: var(--order-book-negative); }
+.order-book .book-bar { position: absolute; top: 1px; bottom: 1px; right: 0; transition: width 300ms; } /* no border, square corners; 2px gap between bars */
 .order-book .book-price { color: var(--text-secondary); }
 .order-book .book-size { color: var(--text-primary); }
 .order-book .book-total { color: var(--text-primary); opacity: 0.45; }
@@ -560,6 +558,7 @@ html { scrollbar-width: thin; scrollbar-color: var(--text-secondary) var(--surfa
 /* Buy / sell ratio under the book: subtle fills paired with their text tokens. */
 .book-ratio-bid { background: var(--positive-subtle); color: var(--text-positive); }
 .book-ratio-ask { background: var(--negative-subtle); color: var(--text-negative); }
-/* Landing page: gradient from the subtle colour at the tip (left) to the full colour at the anchored end (right). */
+/* Landing page: borderless gradient from the subtle colour at the tip (left) to the full colour at the anchored end (right). */
 .order-book [data-book-side="bid"] .book-bar { background: linear-gradient(to right, var(--positive-subtle), var(--positive)); }
-.order-book [data-book-side="ask"] .book-bar { background: linear-gradient(to right, var(--negative-subtle), var(--order-book-negative)); }```
+.order-book [data-book-side="ask"] .book-bar { background: linear-gradient(to right, var(--negative-subtle), var(--order-book-negative)); }
+```

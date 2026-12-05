@@ -576,4 +576,5 @@ html { scrollbar-width: thin; scrollbar-color: var(--text-secondary) var(--surfa
 /* Platform: flat fill at 0.8 opacity. The opacity is on the fill only; border and text stay at full opacity. */
 .order-book .book-bar::before { content: ""; position: absolute; inset: 0; opacity: 0.8; }
 .order-book [data-book-side="bid"] .book-bar::before { background: var(--positive); }
-.order-book [data-book-side="ask"] .book-bar::before { background: var(--order-book-negative); }```
+.order-book [data-book-side="ask"] .book-bar::before { background: var(--order-book-negative); }
+```

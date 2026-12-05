@@ -262,7 +262,7 @@ others `text-dim`, turning `text-primary` on hover.
 ## Order book
 
 Two styles, one per place. Both use only the positive and negative tokens, with one exception: in the
-light theme the ask side (fill, border and gradient tip) uses `#ffacbf`, the original order-book ask
+light theme the ask side (platform fill and border, website gradient) uses `#ffacbf`, the original order-book ask
 colour, in place of `negative`. The dark theme uses `negative`.
 
 The style is chosen by **place**, not by component. Every order book drawn in a place uses that
@@ -296,8 +296,8 @@ Used by every order book on the website.
 
 | Part | Style |
 |---|---|
-| Bid bar | gradient from `positive-subtle` (outer tip, left) to `positive` (anchored end, right), `border-width` border in `positive`, square corners (no radius) |
-| Ask bar | gradient from `negative-subtle` (outer tip, left) to `negative` (anchored end, right), `border-width` border in `negative`, square corners (no radius) |
+| Bid bar | gradient from `positive-subtle` (outer tip, left) to `positive` (anchored end, right), no border, square corners (no radius) |
+| Ask bar | gradient from `negative-subtle` (outer tip, left) to `negative` (anchored end, right), no border, square corners (no radius) |
 | Size text | `text-primary` |
 | Muted cell | opacity 0.45 |
 | Price text | `text-secondary` |

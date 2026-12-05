@@ -30,7 +30,7 @@ You can also place these files on any static host. Keep `index.html`, `styles.cs
 - Edit the CSS variables in the **Live CSS editor** to preview changes immediately, then use **Copy CSS** to save them. **Reset** returns to the CSS.md values.
 - `--text-default` is the native app's content text; website copy uses `--text-primary`. The **Platform / Website** switch in the header points `--text-default` at `--text-primary` so you can preview website text and icons. `--surface-backdrop` is native-only.
 - Buttons use the six CSS.md variants as plain CSS classes: `button` plus `button-default`, `button-secondary`, `button-inverse`, `button-accent`, `button-danger` or `button-ghost`, and an optional size (`button-sm`, `button-lg`, `button-icon-sm`, `button-icon`, `button-icon-lg`).
-- The order book is shown in both CSS.md styles side by side: **Platform** (flat fill at 0.8 opacity) and **Landing page** (gradient fill).
+- The order book is shown in both CSS.md styles side by side: **Platform** (flat fill at 0.8 opacity) and **Landing page** (borderless gradient fill).
 - The UI uses TWK Lausanne (`--font-sans`) at weight 400. The font files live in the project root; keep them beside `styles.css`. `--font-mono` names Geist Mono, which is not bundled here, so mono text falls back to the system monospace font.
 - `styles.css` contains the compiled utility styles and component rules from the previous Tailwind setup, renamed to the CSS.md tokens. It is committed, so running the site needs no build step. Edit this file directly when changing component styles or adding utility classes.
 - `app.js` handles tabs, the light/dark toggle, editor, form, icons, dashboard navigation, order books, and trading panel. `brand-checks.js` validates the included brand assets.
