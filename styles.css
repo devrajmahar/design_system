@@ -21,7 +21,7 @@
   --border-divider-strong: #cfd3d6;
 
   /* Text */
-  --text-primary: #1a1d1c;
+  --text-primary: #262521;
   --text-secondary: #707776;
   --text-tertiary: #999999;
   --text-dim: #8d9092;
@@ -586,35 +586,34 @@ html { scrollbar-width: thin; scrollbar-color: var(--text-secondary) var(--surfa
   .ui-link:focus-visible { border-color: var(--ring-primary); outline: none; }
 }
 
-/* Order book (CSS.md "Order book"): two styles, one per place, both on the positive / negative tokens.
-   Rows: an absolutely placed depth bar, then price, size and total cells. */
-/* The ask side's colour: --negative, except in the light theme, which keeps the original order-book
-   ask colour (CSS.md, Order book). Set once here. */
-.order-book { --order-book-negative: #ffacbf; }
-.dark .order-book { --order-book-negative: var(--negative); }
-/* Bars have square corners: no radius on the fill. */
-.order-book [data-book-side] .book-bar { inset-block: 1px; border: var(--border-width) solid; }
-.order-book [data-book-side="bid"] .book-bar { border-color: var(--positive); }
-.order-book [data-book-side="ask"] .book-bar { border-color: var(--order-book-negative); }
-.order-book .book-price { color: var(--text-secondary); }
-.order-book .book-size { color: var(--text-primary); }
-.order-book .book-total { color: var(--text-primary); opacity: 0.45; }
-.order-book .book-mid { color: var(--text-positive); }
-
-/* Platform: flat fill at 0.8 opacity. The opacity is on the fill only; border and text stay at full opacity. */
-.order-book[data-book-style="platform"] .book-bar::before {
+/* Order book and footprint (CSS.md "Order book and footprint"): one shared bar configuration, no
+   order book or footprint tokens, existing tokens per theme. Only sizing differs between the two.
+   Bars have square corners (no radius) and a flat fill at 0.8 opacity; the opacity is on the fill
+   only, so border and text stay at full opacity. Bid / buy: --positive in both themes.
+   Ask / sell: #ffacbf in the light theme, --negative in the dark theme. */
+:is(.order-book, .footprint) .book-bar { border: var(--border-width) solid; }
+:is(.order-book, .footprint) .book-bar::before {
   content: "";
   position: absolute;
   inset: 0;
   opacity: 0.8;
 }
-.order-book[data-book-style="platform"] [data-book-side="bid"] .book-bar::before { background: var(--positive); }
-.order-book[data-book-style="platform"] [data-book-side="ask"] .book-bar::before { background: var(--order-book-negative); }
+:is(.order-book, .footprint) [data-book-side="bid"] .book-bar { border-color: var(--positive); }
+:is(.order-book, .footprint) [data-book-side="bid"] .book-bar::before { background: var(--positive); }
+:is(.order-book, .footprint) [data-book-side="ask"] .book-bar { border-color: #ffacbf; }
+:is(.order-book, .footprint) [data-book-side="ask"] .book-bar::before { background: #ffacbf; }
+.dark :is(.order-book, .footprint) [data-book-side="ask"] .book-bar { border-color: var(--negative); }
+.dark :is(.order-book, .footprint) [data-book-side="ask"] .book-bar::before { background: var(--negative); }
 
-/* Landing page: borderless gradient from the subtle colour at the tip (left) to the full colour at the anchored end (right). */
-.order-book[data-book-style="landing"] [data-book-side] .book-bar { border: 0; }
-.order-book[data-book-style="landing"] [data-book-side="bid"] .book-bar { background: linear-gradient(to right, var(--positive-subtle), var(--positive)); }
-.order-book[data-book-style="landing"] [data-book-side="ask"] .book-bar { background: linear-gradient(to right, var(--negative-subtle), var(--order-book-negative)); }
+/* Order book text and sizing. Rows: an absolutely placed depth bar, then price, size and total cells. */
+.order-book [data-book-side] .book-bar { inset-block: 1px; }
+.order-book .book-price { color: var(--text-secondary); }
+.order-book .book-size { color: var(--text-primary); }
+.order-book .book-total { color: var(--text-primary); opacity: 0.45; }
+.order-book .book-mid { color: var(--text-positive); }
+
+/* Footprint text: every number is --text-primary, no opacity. */
+.footprint { color: var(--text-primary); }
 
 /* Buy / sell ratio under the book: subtle fills paired with their text tokens (rule 11). */
 .book-ratio-bid { background: var(--positive-subtle); color: var(--text-positive); }

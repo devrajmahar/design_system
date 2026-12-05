@@ -53,14 +53,10 @@ This file is generated from `CSS.md`, the shared specification. Do not edit it b
 11. **Pair fills with their text token:** `accent` with `text-inverse`, `danger` with
     `danger-foreground`, `positive-subtle` with `text-positive`, `negative-subtle` with
     `text-negative`.
-12. **Market colors.** Positive and negative data use `positive*` / `negative*` fills
-    and `text-positive` / `text-negative` text, never `accent` or `danger`. That covers bars, lines,
-    candles, big-trade bubbles (subtle fill, full-color outline), order book sides (see Order book)
-    and gains and losses. There are no separate candle, bubble or order book tokens.
+12. **Market colors.** `positive` is bullish, `negative` is bearish (text: `text-positive` /
+    `text-negative`). Never `accent` or `danger`.
 13. **Buy and sell are actions, not data.** A market buy is the `accent` button and a market sell
-    is the `danger` button. Resting buy orders and long positions use `accent-subtle` with `accent`
-    text; resting sell orders and short positions use `negative-subtle` with `text-negative`.
-    There are no separate buy or sell tokens.
+    is the `danger` button.
 14. **Native-only tokens are not part of the website.** `surface-backdrop`, `text-default` and the
     `button-fill*` tokens belong to the desktop app and are left out of this file. Never reference them.
 15. **Motion.** Color changes transition over 150ms. With `prefers-reduced-motion: reduce`, all
@@ -93,7 +89,7 @@ This file is generated from `CSS.md`, the shared specification. Do not edit it b
 
 | Token | Light | Dark | Use |
 |---|---|---|---|
-| `--text-primary` | `#1a1d1c` | `#eeeeee` | Headings, body copy, labels, prices: all website copy. Never pure black or white. |
+| `--text-primary` | `#262521` | `#eeeeee` | Headings, body copy, labels, prices: all website copy. Never pure black or white. |
 | `--text-secondary` | `#707776` | `#aaaaaa` | Descriptions, captions, supporting copy. |
 | `--text-tertiary` | `#999999` | `#777777` | Icons beside text, axis labels, disabled text. |
 | `--text-dim` | `#8d9092` | `#777777` | Small labels and inactive controls (unselected segments, dates, bylines). |
@@ -158,10 +154,10 @@ This file is generated from `CSS.md`, the shared specification. Do not edit it b
 
 | Token | Light | Dark | Use |
 |---|---|---|---|
-| `--positive` | `#55b891` | `#55b891` | Rising bars, lines and candles; buy bubble outline; positive markers. |
-| `--positive-subtle` | `#e5f8ef` | `#142a21` | Positive gradient start, chip fill, buy bubble fill, order book bid depth bar. |
-| `--negative` | `#b95d6f` | `#b95d6f` | Falling bars, lines and candles; sell bubble outline. |
-| `--negative-subtle` | `#f6e3e7` | `#2e171c` | Negative gradient start, sell bubble fill, order book ask depth bar, resting sell order fill. |
+| `--positive` | `#55b891` | `#55b891` | Bullish. |
+| `--positive-subtle` | `#e5f8ef` | `#142a21` | Bullish, subtle fill. |
+| `--negative` | `#b95d6f` | `#b95d6f` | Bearish. |
+| `--negative-subtle` | `#f6e3e7` | `#2e171c` | Bearish, subtle fill. |
 
 ### Accent palette
 
@@ -244,19 +240,6 @@ Segmented controls (billing switch, theme switch) are not buttons: a `border-pri
 4px padding at `radius-md`; the selected segment is `surface-control` with `text-primary` text, the
 others `text-dim`, turning `text-primary` on hover.
 
-## Order book
-
-One style for every order book on the website: landing-page heroes, feature sections and any other marketing preview.
-
-| Part | Style |
-|---|---|
-| Bid bar | gradient from `positive-subtle` (outer tip, left) to `positive` (anchored end, right), no border, square corners (no radius) |
-| Ask bar | gradient from `negative-subtle` (outer tip, left) to the ask colour (anchored end, right), no border; the ask colour is `#ffacbf` in the light theme and `negative` in the dark theme, square corners (no radius) |
-| Size text | `text-primary` |
-| Muted cell | opacity 0.45 |
-| Price text | `text-secondary` |
-| Edge fade | none: every bar is drawn at full strength |
-
 ## Base rules
 
 - `box-sizing: border-box` everywhere.
@@ -280,14 +263,14 @@ One style for every order book on the website: landing-page heroes, feature sect
 
 ## CSS
 
-The complete website stylesheet: tokens, base rules, buttons and the order book. Copy it as is.
+The complete website stylesheet: tokens, base rules and buttons. Copy it as is.
 
 ```css
 /* ======================================================================
    AERIS DESIGN SYSTEM: WEBSITE CSS (website and landing pages only)
    Generated from CSS.md. Do not use this file in the desktop app: use the Platform CSS.
-   Contents: tokens (without the native-only --surface-backdrop, --text-default and --button-fill*), base rules, buttons, and the
-   landing-page order book style, which every order book on the website uses.
+   Contents: tokens (without the native-only --surface-backdrop, --text-default and --button-fill*), base rules and buttons.
+   The website's order books are hard-coded in the website and are not part of this file.
    ====================================================================== */
 
 :root {
@@ -307,7 +290,7 @@ The complete website stylesheet: tokens, base rules, buttons and the order book.
   --border-divider-strong: #cfd3d6;
 
   /* Text */
-  --text-primary: #1a1d1c;
+  --text-primary: #262521;
   --text-secondary: #707776;
   --text-tertiary: #999999;
   --text-dim: #8d9092;
@@ -539,26 +522,4 @@ html { scrollbar-width: thin; scrollbar-color: var(--text-secondary) var(--surfa
 .button-ghost { background: transparent; color: var(--text-primary); }
 .button-ghost:hover { background: var(--hover-bg); }
 .button-ghost:active, .button-ghost[aria-expanded="true"] { background: var(--active-bg); }
-
-/* ORDER BOOK: WEBSITE (LANDING PAGE) STYLE. Use for every order book on the website. Never use the
-   platform (flat) style here. */
-/* Order book. Markup: .order-book > [data-book-side="ask" | "bid"] > row, where each row holds
-   .book-bar (the depth bar, width set from the running total), .book-price, .book-size and .book-total.
-   Asks are listed bottom-up (nearest the spread last). */
-.order-book { --order-book-negative: #ffacbf; } /* light theme: the original order-book ask colour */
-.dark .order-book { --order-book-negative: var(--negative); }
-.order-book [data-book-side] > * { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: center; height: 24px; padding: 0 12px; font-feature-settings: var(--font-feature-tabular-numerals); }
-.order-book .book-price, .order-book .book-size, .order-book .book-total { position: relative; }
-.order-book .book-size, .order-book .book-total { text-align: right; }
-.order-book .book-bar { position: absolute; top: 1px; bottom: 1px; right: 0; transition: width 300ms; } /* no border, square corners; 2px gap between bars */
-.order-book .book-price { color: var(--text-secondary); }
-.order-book .book-size { color: var(--text-primary); }
-.order-book .book-total { color: var(--text-primary); opacity: 0.45; }
-.order-book .book-mid { color: var(--text-positive); }
-/* Buy / sell ratio under the book: subtle fills paired with their text tokens. */
-.book-ratio-bid { background: var(--positive-subtle); color: var(--text-positive); }
-.book-ratio-ask { background: var(--negative-subtle); color: var(--text-negative); }
-/* Landing page: borderless gradient from the subtle colour at the tip (left) to the full colour at the anchored end (right). */
-.order-book [data-book-side="bid"] .book-bar { background: linear-gradient(to right, var(--positive-subtle), var(--positive)); }
-.order-book [data-book-side="ask"] .book-bar { background: linear-gradient(to right, var(--negative-subtle), var(--order-book-negative)); }
 ```

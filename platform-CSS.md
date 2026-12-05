@@ -47,14 +47,10 @@ This file is generated from `CSS.md`, the shared specification. Do not edit it b
 10. **Pair fills with their text token:** `accent` with `text-inverse`, `danger` with
     `danger-foreground`, `positive-subtle` with `text-positive`, `negative-subtle` with
     `text-negative`.
-11. **Market colors.** Positive and negative data use `positive*` / `negative*` fills
-    and `text-positive` / `text-negative` text, never `accent` or `danger`. That covers bars, lines,
-    candles, big-trade bubbles (subtle fill, full-color outline), order book sides (see Order book)
-    and gains and losses. There are no separate candle, bubble or order book tokens.
+11. **Market colors.** `positive` is bullish, `negative` is bearish (text: `text-positive` /
+    `text-negative`). Never `accent` or `danger`.
 12. **Buy and sell are actions, not data.** A market buy is the `accent` button and a market sell
-    is the `danger` button. Resting buy orders and long positions use `accent-subtle` with `accent`
-    text; resting sell orders and short positions use `negative-subtle` with `text-negative`.
-    There are no separate buy or sell tokens.
+    is the `danger` button.
 13. **`surface-backdrop`** paints the desktop workspace gaps between panels.
 14. **Motion.** Color changes transition over 150ms. With `prefers-reduced-motion: reduce`, all
     transitions are effectively instant.
@@ -87,7 +83,7 @@ This file is generated from `CSS.md`, the shared specification. Do not edit it b
 
 | Token | Light | Dark | Use |
 |---|---|---|---|
-| `--text-primary` | `#1a1d1c` | `#eeeeee` | Headings, body copy, labels, prices. Never pure black or white. |
+| `--text-primary` | `#262521` | `#eeeeee` | Headings, body copy, labels, prices. Never pure black or white. |
 | `--text-secondary` | `#707776` | `#aaaaaa` | Descriptions, captions, supporting copy. |
 | `--text-tertiary` | `#999999` | `#777777` | Icons beside text, axis labels, disabled text. |
 | `--text-dim` | `#8d9092` | `#777777` | Small labels and inactive controls (unselected segments, dates, bylines). |
@@ -153,10 +149,10 @@ This file is generated from `CSS.md`, the shared specification. Do not edit it b
 
 | Token | Light | Dark | Use |
 |---|---|---|---|
-| `--positive` | `#55b891` | `#55b891` | Rising bars, lines and candles; buy bubble outline; positive markers. |
-| `--positive-subtle` | `#e5f8ef` | `#142a21` | Positive gradient start, chip fill, buy bubble fill, order book bid depth bar. |
-| `--negative` | `#b95d6f` | `#b95d6f` | Falling bars, lines and candles; sell bubble outline. |
-| `--negative-subtle` | `#f6e3e7` | `#2e171c` | Negative gradient start, sell bubble fill, order book ask depth bar, resting sell order fill. |
+| `--positive` | `#55b891` | `#55b891` | Bullish. |
+| `--positive-subtle` | `#e5f8ef` | `#142a21` | Bullish, subtle fill. |
+| `--negative` | `#b95d6f` | `#b95d6f` | Bearish. |
+| `--negative-subtle` | `#f6e3e7` | `#2e171c` | Bearish, subtle fill. |
 
 ### Accent palette
 
@@ -248,20 +244,44 @@ Segmented controls (billing switch, theme switch) are not buttons: a `border-pri
 4px padding at `radius-md`; the selected segment is `surface-control` with `text-primary` text, the
 others `text-dim`, turning `text-primary` on hover.
 
-## Order book
+## Order book and footprint
 
-One style for every order book in the app: the order book component (the depth ladder panel), the order book indicator on the chart, and any other depth bars added later.
+The order book and the footprint chart are built the same way. They share one bar configuration and
+the same text token. Only sizing differs (see "What may differ"). This covers every order book and
+footprint in the app: the order book component (the depth ladder panel), the order book indicator on
+the chart, the footprint chart, and any other depth or volume bars added later.
 
-| Part | Style |
+There are no order book or footprint tokens. Every part uses an existing token, chosen per theme
+where noted.
+
+### Shared bars
+
+Buy volume uses the bid bar, sell volume uses the ask bar: order book bids and footprint buy cells
+are drawn identically, and so are order book asks and footprint sell cells.
+
+| Part | Light | Dark |
+|---|---|---|
+| Bid / buy bar | `positive` fill at opacity 0.8, `border-width` border in `positive` | same as light |
+| Ask / sell bar | `#ffacbf` fill at opacity 0.8, `border-width` border in `#ffacbf` | `negative` fill at opacity 0.8, `border-width` border in `negative` |
+| Number on a bar | `text-primary` | same as light |
+
+Bars have square corners (no radius), a 2px gap between rows, and no fade or gradient. The opacity
+applies to the bar fill only; borders and text stay at full opacity. The light ask colour `#ffacbf` is
+the one literal value in either chart, and it applies only to these bars: bearish candles and falling
+indicators use `negative` in both themes.
+
+### Text
+
+| Chart | Text |
 |---|---|
-| Bid bar | flat `positive` fill at opacity 0.8, `border-width` border in `positive` at full opacity, square corners (no radius) |
-| Ask bar | flat fill at opacity 0.8 and `border-width` border at full opacity, both `#ffacbf` in the light theme and `negative` in the dark theme, square corners (no radius) |
-| Size text | `text-primary` |
-| Total text | `text-primary` at opacity 0.45 |
-| Price text | `text-secondary` |
-| Edge fade | none: every bar is drawn at full strength |
+| Order book | Size `text-primary`; total `text-primary` at opacity 0.45; price `text-secondary`; mid price `text-positive` |
+| Footprint | `text-primary` for every number (buy and sell volumes, price labels). No other text token and no opacity |
 
-The opacity applies to the bar fill only. Borders and text stay at full opacity.
+### What may differ
+
+Row height, bar length scale, padding, font size and where a bar is anchored (the order book anchors
+bars on the right edge; the footprint anchors buy and sell bars on either side of the price's centre
+line). Nothing else: colours, opacity, borders, corners, gaps and text tokens stay as above.
 
 ## Base rules
 
@@ -275,14 +295,14 @@ The opacity applies to the bar fill only. Borders and text stay at full opacity.
 
 ## CSS
 
-The complete platform stylesheet: tokens, base rules, buttons and the order book. Copy it as is.
+The complete platform stylesheet: tokens, base rules, buttons, and the order book and footprint. Copy it as is.
 
 ```css
 /* ======================================================================
    AERIS DESIGN SYSTEM: PLATFORM CSS (native desktop app only)
    Generated from CSS.md. Do not use this file on the website: use the Website CSS.
-   Contents: tokens, base rules, buttons, and the platform order book style, which every
-   order book in the app uses (order book component and order book indicator).
+   Contents: tokens, base rules, buttons, and the order book and footprint style, which every
+   order book (component and indicator) and every footprint chart in the app uses.
    ====================================================================== */
 
 :root {
@@ -303,7 +323,7 @@ The complete platform stylesheet: tokens, base rules, buttons and the order book
   --border-divider-strong: #cfd3d6;
 
   /* Text */
-  --text-primary: #1a1d1c;
+  --text-primary: #262521;
   --text-secondary: #707776;
   --text-tertiary: #999999;
   --text-dim: #8d9092;
@@ -553,19 +573,31 @@ html { scrollbar-width: thin; scrollbar-color: var(--text-secondary) var(--surfa
 .button-ghost:hover { background: var(--hover-bg); }
 .button-ghost:active, .button-ghost[aria-expanded="true"] { background: var(--active-bg); }
 
-/* ORDER BOOK: PLATFORM STYLE. Use for every order book in the desktop app: the order book component
-   (depth ladder) and the order book indicator on the chart. Never use the website (gradient) style here. */
-/* Order book. Markup: .order-book > [data-book-side="ask" | "bid"] > row, where each row holds
-   .book-bar (the depth bar, width set from the running total), .book-price, .book-size and .book-total.
-   Asks are listed bottom-up (nearest the spread last). */
-.order-book { --order-book-negative: #ffacbf; } /* light theme: the original order-book ask colour */
-.dark .order-book { --order-book-negative: var(--negative); }
+/* ORDER BOOK AND FOOTPRINT. Use for every order book (the order book component and the order book
+   indicator) and every footprint chart in the desktop app. Both share the bar rules below; only
+   sizing (row height, padding, font size, bar anchor) may differ. No order book or footprint tokens.
+   Markup:
+     .order-book > [data-book-side="ask" | "bid"] > row; each row holds .book-bar (depth bar, width
+       from the running total), .book-price, .book-size and .book-total. Asks are listed bottom-up.
+     .footprint > row (one per price) > [data-book-side="ask"] (sell cell) + [data-book-side="bid"]
+       (buy cell); each cell holds .book-bar (width from its volume) and the volume number. */
+
+/* Shared bars: square corners, 1px border at full opacity, flat fill at 0.8 opacity on the fill only.
+   Bid / buy: --positive in both themes. Ask / sell: #ffacbf in light, --negative in dark. */
+:is(.order-book, .footprint) .book-bar { position: absolute; border: var(--border-width) solid; }
+:is(.order-book, .footprint) .book-bar::before { content: ""; position: absolute; inset: 0; opacity: 0.8; }
+:is(.order-book, .footprint) [data-book-side="bid"] .book-bar { border-color: var(--positive); }
+:is(.order-book, .footprint) [data-book-side="bid"] .book-bar::before { background: var(--positive); }
+:is(.order-book, .footprint) [data-book-side="ask"] .book-bar { border-color: #ffacbf; }
+:is(.order-book, .footprint) [data-book-side="ask"] .book-bar::before { background: #ffacbf; }
+.dark :is(.order-book, .footprint) [data-book-side="ask"] .book-bar { border-color: var(--negative); }
+.dark :is(.order-book, .footprint) [data-book-side="ask"] .book-bar::before { background: var(--negative); }
+
+/* Order book: sizing and text. Bars anchor on the right edge; 2px gap between bars. */
 .order-book [data-book-side] > * { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: center; height: 24px; padding: 0 12px; font-feature-settings: var(--font-feature-tabular-numerals); }
 .order-book .book-price, .order-book .book-size, .order-book .book-total { position: relative; }
 .order-book .book-size, .order-book .book-total { text-align: right; }
-.order-book .book-bar { position: absolute; top: 1px; bottom: 1px; right: 0; border: var(--border-width) solid; transition: width 300ms; } /* square corners; 2px gap between bars */
-.order-book [data-book-side="bid"] .book-bar { border-color: var(--positive); }
-.order-book [data-book-side="ask"] .book-bar { border-color: var(--order-book-negative); }
+.order-book .book-bar { top: 1px; bottom: 1px; right: 0; transition: width 300ms; }
 .order-book .book-price { color: var(--text-secondary); }
 .order-book .book-size { color: var(--text-primary); }
 .order-book .book-total { color: var(--text-primary); opacity: 0.45; }
@@ -573,8 +605,16 @@ html { scrollbar-width: thin; scrollbar-color: var(--text-secondary) var(--surfa
 /* Buy / sell ratio under the book: subtle fills paired with their text tokens. */
 .book-ratio-bid { background: var(--positive-subtle); color: var(--text-positive); }
 .book-ratio-ask { background: var(--negative-subtle); color: var(--text-negative); }
-/* Platform: flat fill at 0.8 opacity. The opacity is on the fill only; border and text stay at full opacity. */
-.order-book .book-bar::before { content: ""; position: absolute; inset: 0; opacity: 0.8; }
-.order-book [data-book-side="bid"] .book-bar::before { background: var(--positive); }
-.order-book [data-book-side="ask"] .book-bar::before { background: var(--order-book-negative); }
+
+/* Footprint: sizing and text. Sell bars anchor on the centre line from the left cell, buy bars from
+   the right cell; 2px gap between rows and cells. Every number is --text-primary, no opacity. */
+.footprint { color: var(--text-primary); font-feature-settings: var(--font-feature-tabular-numerals); }
+.footprint > * { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; height: 20px; margin-bottom: 2px; }
+.footprint [data-book-side] { position: relative; display: flex; align-items: center; }
+.footprint [data-book-side] > :not(.book-bar) { position: relative; }
+.footprint [data-book-side="ask"] { justify-content: flex-end; padding-right: 4px; }
+.footprint [data-book-side="bid"] { padding-left: 4px; }
+.footprint .book-bar { top: 0; bottom: 0; }
+.footprint [data-book-side="ask"] .book-bar { right: 0; }
+.footprint [data-book-side="bid"] .book-bar { left: 0; }
 ```

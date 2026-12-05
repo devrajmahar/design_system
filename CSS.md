@@ -56,14 +56,10 @@ When this file and the CSS disagree, this file wins: fix the CSS. Change both in
 11. **Pair fills with their text token:** `accent` with `text-inverse`, `danger` with
     `danger-foreground`, `positive-subtle` with `text-positive`, `negative-subtle` with
     `text-negative`.
-12. **Market colors.** Positive and negative data use `positive*` / `negative*` fills
-    and `text-positive` / `text-negative` text, never `accent` or `danger`. That covers bars, lines,
-    candles, big-trade bubbles (subtle fill, full-color outline), order book sides (see Order book)
-    and gains and losses. There are no separate candle, bubble or order book tokens.
+12. **Market colors.** `positive` is bullish, `negative` is bearish (text: `text-positive` /
+    `text-negative`). Never `accent` or `danger`.
 13. **Buy and sell are actions, not data.** A market buy is the `accent` button and a market sell
-    is the `danger` button. Resting buy orders and long positions use `accent-subtle` with `accent`
-    text; resting sell orders and short positions use `negative-subtle` with `text-negative`.
-    There are no separate buy or sell tokens.
+    is the `danger` button.
 14. **`surface-backdrop` is native-only.** It paints the desktop workspace gaps between panels. No
     website CSS, component, inline style or configuration may reference it.
 15. **Motion.** Color changes transition over 150ms. With `prefers-reduced-motion: reduce`, all
@@ -97,7 +93,7 @@ When this file and the CSS disagree, this file wins: fix the CSS. Change both in
 
 | Token | Light | Dark | Use |
 |---|---|---|---|
-| `--text-primary` | `#1a1d1c` | `#eeeeee` | Headings, body copy, labels, prices. Never pure black or white. |
+| `--text-primary` | `#262521` | `#eeeeee` | Headings, body copy, labels, prices. Never pure black or white. |
 | `--text-secondary` | `#707776` | `#aaaaaa` | Descriptions, captions, supporting copy. |
 | `--text-tertiary` | `#999999` | `#777777` | Icons beside text, axis labels, disabled text. |
 | `--text-dim` | `#8d9092` | `#777777` | Small labels and inactive controls (unselected segments, dates, bylines). |
@@ -163,10 +159,10 @@ When this file and the CSS disagree, this file wins: fix the CSS. Change both in
 
 | Token | Light | Dark | Use |
 |---|---|---|---|
-| `--positive` | `#55b891` | `#55b891` | Rising bars, lines and candles; buy bubble outline; positive markers. |
-| `--positive-subtle` | `#e5f8ef` | `#142a21` | Positive gradient start, chip fill, buy bubble fill, order book bid depth bar. |
-| `--negative` | `#b95d6f` | `#b95d6f` | Falling bars, lines and candles; sell bubble outline. |
-| `--negative-subtle` | `#f6e3e7` | `#2e171c` | Negative gradient start, sell bubble fill, order book ask depth bar, resting sell order fill. |
+| `--positive` | `#55b891` | `#55b891` | Bullish. |
+| `--positive-subtle` | `#e5f8ef` | `#142a21` | Bullish, subtle fill. |
+| `--negative` | `#b95d6f` | `#b95d6f` | Bearish. |
+| `--negative-subtle` | `#f6e3e7` | `#2e171c` | Bearish, subtle fill. |
 
 ### Accent palette
 
@@ -259,49 +255,45 @@ Segmented controls (billing switch, theme switch) are not buttons: a `border-pri
 4px padding at `radius-md`; the selected segment is `surface-control` with `text-primary` text, the
 others `text-dim`, turning `text-primary` on hover.
 
-## Order book
+## Order book and footprint
 
-Two styles, one per place. Both use only the positive and negative tokens, with one exception: in the
-light theme the ask side (platform fill and border, website gradient) uses `#ffacbf`, the original order-book ask
-colour, in place of `negative`. The dark theme uses `negative`.
+The order book and the footprint chart are built the same way. They share one bar configuration and
+the same text token. Only sizing differs (see "What may differ"). This covers every order book and
+footprint in the platform: the order book component (the depth ladder panel), the order book indicator
+on the chart, the footprint chart, and any other depth or volume bars added later. The website's order
+books are hard-coded in the website and are not part of this system.
 
-The style is chosen by **place**, not by component. Every order book drawn in a place uses that
-place's style:
+There are no order book or footprint tokens. Every part uses an existing token, chosen per theme
+where noted.
 
-| Place | Style | Applies to |
+### Shared bars
+
+Buy volume uses the bid bar, sell volume uses the ask bar: order book bids and footprint buy cells
+are drawn identically, and so are order book asks and footprint sell cells.
+
+| Part | Light | Dark |
 |---|---|---|
-| Platform (native desktop app) | Platform | Every order book in the app: the order book component (the depth ladder panel) and the order book indicator on the chart, plus any other depth bars added later. |
-| Website | Landing page | Every order book on the website: landing-page heroes, feature sections and any other marketing preview. |
+| Bid / buy bar | `positive` fill at opacity 0.8, `border-width` border in `positive` | same as light |
+| Ask / sell bar | `#ffacbf` fill at opacity 0.8, `border-width` border in `#ffacbf` | `negative` fill at opacity 0.8, `border-width` border in `negative` |
+| Number on a bar | `text-primary` | same as light |
 
-Never mix them: the platform never uses the gradient style, and the website never uses the flat style.
+Bars have square corners (no radius), a 2px gap between rows, and no fade or gradient. The opacity
+applies to the bar fill only; borders and text stay at full opacity. The light ask colour `#ffacbf` is
+the one literal value in either chart, and it applies only to these bars: bearish candles and falling
+indicators use `negative` in both themes.
 
-### Platform (native desktop app)
+### Text
 
-Used by the order book component and the order book indicator.
-
-| Part | Style |
+| Chart | Text |
 |---|---|
-| Bid bar | flat `positive` fill at opacity 0.8, `border-width` border in `positive` at full opacity, square corners (no radius) |
-| Ask bar | flat `negative` fill at opacity 0.8, `border-width` border in `negative` at full opacity, square corners (no radius) |
-| Size text | `text-primary` |
-| Total text | `text-primary` at opacity 0.45 |
-| Price text | `text-secondary` |
-| Edge fade | none: every bar is drawn at full strength |
+| Order book | Size `text-primary`; total `text-primary` at opacity 0.45; price `text-secondary`; mid price `text-positive` |
+| Footprint | `text-primary` for every number (buy and sell volumes, price labels). No other text token and no opacity |
 
-The opacity applies to the bar fill only. Borders and text stay at full opacity.
+### What may differ
 
-### Landing page (website)
-
-Used by every order book on the website.
-
-| Part | Style |
-|---|---|
-| Bid bar | gradient from `positive-subtle` (outer tip, left) to `positive` (anchored end, right), no border, square corners (no radius) |
-| Ask bar | gradient from `negative-subtle` (outer tip, left) to `negative` (anchored end, right), no border, square corners (no radius) |
-| Size text | `text-primary` |
-| Muted cell | opacity 0.45 |
-| Price text | `text-secondary` |
-| Edge fade | none: every bar is drawn at full strength |
+Row height, bar length scale, padding, font size and where a bar is anchored (the order book anchors
+bars on the right edge; the footprint anchors buy and sell bars on either side of the price's centre
+line). Nothing else: colours, opacity, borders, corners, gaps and text tokens stay as above.
 
 ## Base rules
 
