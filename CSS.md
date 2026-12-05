@@ -296,9 +296,9 @@ Used by every order book on the website.
 
 | Part | Style |
 |---|---|
-| Bid bar | gradient from `positive-subtle` (inner end) to `positive` (outer tip), `border-width` border in `positive`, square corners (no radius) |
-| Ask bar | gradient from `negative-subtle` (inner end) to `negative` (outer tip), `border-width` border in `negative`, square corners (no radius) |
-| Size text | `text-primary`, on the subtle end of the bar |
+| Bid bar | gradient from `positive-subtle` (outer tip, left) to `positive` (anchored end, right), `border-width` border in `positive`, square corners (no radius) |
+| Ask bar | gradient from `negative-subtle` (outer tip, left) to `negative` (anchored end, right), `border-width` border in `negative`, square corners (no radius) |
+| Size text | `text-primary` |
 | Muted cell | opacity 0.45 |
 | Price text | `text-secondary` |
 | Edge fade | none: every bar is drawn at full strength |

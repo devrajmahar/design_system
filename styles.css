@@ -611,9 +611,9 @@ html { scrollbar-width: thin; scrollbar-color: var(--text-secondary) var(--surfa
 .order-book[data-book-style="platform"] [data-book-side="bid"] .book-bar::before { background: var(--positive); }
 .order-book[data-book-style="platform"] [data-book-side="ask"] .book-bar::before { background: var(--order-book-negative); }
 
-/* Landing page: gradient from the subtle colour at the inner (anchored) end to the full colour at the tip. */
-.order-book[data-book-style="landing"] [data-book-side="bid"] .book-bar { background: linear-gradient(to left, var(--positive-subtle), var(--positive)); }
-.order-book[data-book-style="landing"] [data-book-side="ask"] .book-bar { background: linear-gradient(to left, var(--negative-subtle), var(--order-book-negative)); }
+/* Landing page: gradient from the subtle colour at the tip (left) to the full colour at the anchored end (right). */
+.order-book[data-book-style="landing"] [data-book-side="bid"] .book-bar { background: linear-gradient(to right, var(--positive-subtle), var(--positive)); }
+.order-book[data-book-style="landing"] [data-book-side="ask"] .book-bar { background: linear-gradient(to right, var(--negative-subtle), var(--order-book-negative)); }
 
 /* Buy / sell ratio under the book: subtle fills paired with their text tokens (rule 11). */
 .book-ratio-bid { background: var(--positive-subtle); color: var(--text-positive); }

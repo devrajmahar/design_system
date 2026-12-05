@@ -250,9 +250,9 @@ One style for every order book on the website: landing-page heroes, feature sect
 
 | Part | Style |
 |---|---|
-| Bid bar | gradient from `positive-subtle` (inner end) to `positive` (outer tip), `border-width` border in `positive`, square corners (no radius) |
-| Ask bar | gradient from `negative-subtle` (inner end) to the ask colour (outer tip), `border-width` border in the ask colour; the ask colour is `#ffacbf` in the light theme and `negative` in the dark theme, square corners (no radius) |
-| Size text | `text-primary`, on the subtle end of the bar |
+| Bid bar | gradient from `positive-subtle` (outer tip, left) to `positive` (anchored end, right), `border-width` border in `positive`, square corners (no radius) |
+| Ask bar | gradient from `negative-subtle` (outer tip, left) to the ask colour (anchored end, right), `border-width` border in the ask colour; the ask colour is `#ffacbf` in the light theme and `negative` in the dark theme, square corners (no radius) |
+| Size text | `text-primary` |
 | Muted cell | opacity 0.45 |
 | Price text | `text-secondary` |
 | Edge fade | none: every bar is drawn at full strength |
@@ -560,6 +560,6 @@ html { scrollbar-width: thin; scrollbar-color: var(--text-secondary) var(--surfa
 /* Buy / sell ratio under the book: subtle fills paired with their text tokens. */
 .book-ratio-bid { background: var(--positive-subtle); color: var(--text-positive); }
 .book-ratio-ask { background: var(--negative-subtle); color: var(--text-negative); }
-/* Landing page: gradient from the subtle colour at the inner (anchored) end to the full colour at the tip. */
-.order-book [data-book-side="bid"] .book-bar { background: linear-gradient(to left, var(--positive-subtle), var(--positive)); }
-.order-book [data-book-side="ask"] .book-bar { background: linear-gradient(to left, var(--negative-subtle), var(--order-book-negative)); }```
+/* Landing page: gradient from the subtle colour at the tip (left) to the full colour at the anchored end (right). */
+.order-book [data-book-side="bid"] .book-bar { background: linear-gradient(to right, var(--positive-subtle), var(--positive)); }
+.order-book [data-book-side="ask"] .book-bar { background: linear-gradient(to right, var(--negative-subtle), var(--order-book-negative)); }```
