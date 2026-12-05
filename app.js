@@ -90,7 +90,7 @@ function updateEditor() {
 textarea.addEventListener('input', updateEditor);
 textarea.addEventListener('scroll', () => { gutter.scrollTop = textarea.scrollTop; });
 editorButtons.find(el => el.textContent.includes('Reset'))?.addEventListener('click', () => {
-  textarea.value = presetCss;
+  textarea.value = defaultCss;
   updateEditor();
 });
 const copyButton = editorButtons.find(el => el.textContent.includes('Copy CSS'));
@@ -106,39 +106,9 @@ copyButton?.addEventListener('click', async () => {
   }
 });
 
-// Presets live in themes/<id>.css with the same :root / .dark token blocks as the default.
-// Loading one replaces the editor contents, so the editor stays the only source of live tokens.
-const presetSelect = $('#theme-preset');
-const PRESET_KEY = 'theme-studio-preset';
-let presetCss = defaultCss;
-let presetRequest = 0;
-async function loadPreset(id) {
-  const request = ++presetRequest;
-  let css = defaultCss;
-  if (id !== 'default') {
-    const response = await fetch(`/themes/${encodeURIComponent(id)}.css`);
-    if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    css = await response.text();
-  }
-  if (request !== presetRequest) return;
-  presetCss = css;
-  textarea.value = css;
-  presetSelect.value = id;
-  document.documentElement.dataset.themePreset = id;
-  updateEditor();
-}
-presetSelect?.addEventListener('change', () => {
-  const id = presetSelect.value;
-  const previous = document.documentElement.dataset.themePreset || 'default';
-  loadPreset(id).then(() => localStorage.setItem(PRESET_KEY, id), error => {
-    console.error(`Theme preset "${id}" could not load: ${error.message}`);
-    presetSelect.value = previous;
-  });
-});
-
 function refreshTokenValues() {
   const style = getComputedStyle(document.documentElement);
-  $$('[data-panel="Tokens"] [title^="--"], [data-panel="Primary"] [title^="--"]').forEach(label => {
+  $$('[data-panel="Tokens"] [title^="--"], [data-panel="Accent"] [title^="--"]').forEach(label => {
     const token = label.title.slice(2);
     const value = style.getPropertyValue(`--${token}`).trim();
     const row = label.parentElement;
@@ -192,7 +162,7 @@ if (iconPanel) {
       const active = other === button;
       other.setAttribute('aria-pressed', String(active));
       other.classList.toggle('bg-active-bg', active);
-      other.classList.toggle('bg-surface', !active);
+      other.classList.toggle('bg-surface-primary', !active);
     });
     if (selectedLabel) selectedLabel.textContent = `${button.getAttribute('aria-label').replace('Hugeicons ', 'Hugeicons · ').replace('Solar Bold ', 'Solar Bold · ')}`;
   }));
@@ -212,8 +182,8 @@ if (dashboard) {
   }));
 }
 
-const book = $$('#static-previews h3').find(el => el.textContent === 'Order book')?.closest('.rounded-default');
-if (book) {
+$$('.order-book').forEach(frame => {
+  const book = frame.closest('.rounded-xl');
   const liveButton = $('button[aria-pressed]', book);
   let live = true;
   liveButton.addEventListener('click', () => {
@@ -221,39 +191,38 @@ if (book) {
     liveButton.setAttribute('aria-pressed', String(live));
     liveButton.lastChild.textContent = live ? 'Live' : 'Paused';
     liveButton.firstElementChild.classList.toggle('bg-positive', live);
-    liveButton.firstElementChild.classList.toggle('bg-text-muted', !live);
+    liveButton.firstElementChild.classList.toggle('bg-text-tertiary', !live);
   });
-  const rows = $$('.relative.grid.h-6.grid-cols-3', book);
-  const askRows = rows.slice(0, 8).reverse();
-  const bidRows = rows.slice(8);
+  const askRows = $$('[data-book-side="ask"] > div', frame).reverse();
+  const bidRows = $$('[data-book-side="bid"] > div', frame);
   setInterval(() => {
     if (!live || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    let totals = [];
+    const totals = [];
     for (const side of [askRows, bidRows]) {
       let total = 0;
       side.forEach(row => {
-        const values = $$('span.relative', row);
-        const current = Number(values[1].textContent);
-        const size = Math.max(.01, current * (.75 + Math.random() * .5));
-        total += size;
-        values[1].textContent = size.toFixed(4);
-        values[2].textContent = total.toFixed(4);
+        const size = $('.book-size', row);
+        const next = Math.max(.01, Number(size.textContent) * (.75 + Math.random() * .5));
+        total += next;
+        size.textContent = next.toFixed(4);
+        $('.book-total', row).textContent = total.toFixed(4);
       });
       totals.push(total);
     }
     const max = Math.max(...totals);
     for (const side of [askRows, bidRows]) side.forEach(row => {
-      $('span.absolute', row).style.width = `${Number($$('span.relative', row)[2].textContent) / max * 100}%`;
+      $('.book-bar', row).style.width = `${Number($('.book-total', row).textContent) / max * 100}%`;
     });
     const share = Math.round(totals[1] / (totals[0] + totals[1]) * 100);
-    const ratio = $$('.flex.h-6.overflow-hidden > div', book);
-    if (ratio.length === 2) {
-      ratio[0].style.width = `${share}%`;
-      ratio[0].textContent = `B ${share}%`;
-      ratio[1].textContent = `${100 - share}% S`;
+    const bid = $('.book-ratio-bid', book);
+    const ask = $('.book-ratio-ask', book);
+    if (bid && ask) {
+      bid.style.width = `${share}%`;
+      bid.textContent = `B ${share}%`;
+      ask.textContent = `${100 - share}% S`;
     }
   }, 1400);
-}
+});
 
 const ticket = $('[data-trading-panel]');
 if (ticket) {
@@ -352,12 +321,12 @@ async function runChecks() {
       title.className = 'mb-2 text-xs font-medium uppercase tracking-wider text-text-secondary';
       title.textContent = group;
       const list = document.createElement('ul');
-      list.className = 'divide-y rounded-default border';
+      list.className = 'divide-y rounded-xl border';
       for (const check of checks.filter(check => check.group === group)) {
         const item = document.createElement('li');
         item.className = 'flex gap-2.5 px-3 py-2';
         const mark = document.createElement('span');
-        mark.className = `inline-grid size-4 shrink-0 place-items-center rounded-full text-[10px] font-medium text-white ${check.ok ? 'bg-positive' : 'bg-danger'}`;
+        mark.className = `inline-grid size-4 shrink-0 place-items-center rounded-circle text-[10px] font-medium ${check.ok ? 'bg-positive text-text-inverse' : 'bg-danger text-danger-foreground'}`;
         mark.textContent = check.ok ? '✓' : '✕';
         mark.setAttribute('aria-label', check.ok ? 'pass' : 'fail');
         const details = document.createElement('div');
@@ -440,11 +409,6 @@ $$('.ui-dropdown').forEach(dropdown => {
 
 updateEditor();
 applyTheme();
-const savedPreset = localStorage.getItem(PRESET_KEY);
-if (presetSelect && savedPreset && savedPreset !== 'default' && $(`option[value="${CSS.escape(savedPreset)}"]`, presetSelect)) {
-  loadPreset(savedPreset).catch(error => console.error(`Theme preset "${savedPreset}" could not load: ${error.message}`));
-}
-
 // Token target: Platform (trading terminal) or Website (landing pages).
 const targetSelect = $('#token-target');
 const TARGET_KEY = 'theme-studio-target';

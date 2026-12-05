@@ -20,28 +20,19 @@ python serve.py
 
 If port 8000 is already in use, run `python serve.py --port 9000` and open <http://127.0.0.1:9000>.
 
-You can also place these files on any static host. Keep `index.html`, `styles.css`, `app.js`, `brand-checks.js`, `media/`, `brand-assets/`, and the three root icon files together. The Brand tab's format checks require an HTTP server because browsers do not allow its asset fetches from `file://`.
+You can also place these files on any static host. Keep `index.html`, `styles.css`, `app.js`, `brand-checks.js`, the root `.woff2` font files, `media/`, `brand-assets/`, and the three root icon files together. The Brand tab's format checks require an HTTP server because browsers do not allow its asset fetches from `file://`.
 
 ## Edit the theme
 
-- Edit the CSS variables in the **Live CSS editor** to preview changes immediately, then use **Copy CSS** to save them.
-- To change the starting theme for everyone, edit the `:root` and `.dark` rules in the `#live-theme` style and `#theme-css` textarea in `index.html` together. The textarea contains the editor's reset value.
-- The surface tokens have three layers: `--surface` for pages and panels, `--surface-secondary` for subtle fills, and `--surface-backdrop` for the native platform's page backdrop behind workspace panel gaps. The playground itself never reads `--surface-backdrop`; the token ships for the desktop platform.
-- `--text-default` is for the main platform and `--text-web-default` is for the website. The **Platform / Website** switch in the header points `--text-default` at the website value so you can preview landing-page text and icons.
-- `styles.css` contains the compiled utility styles and component rules from the previous Tailwind setup. It is committed, so running the site needs no build step. Edit this file directly when changing component styles or adding utility classes.
-- `app.js` handles tabs, the light/dark toggle, editor, form, icons, dashboard navigation, order book, and trading panel. `brand-checks.js` validates the included brand assets.
-
-## Theme presets
-
-The **Theme** picker in the header swaps between the two theme sets. High Contrast (pure black dark mode) stays the default. Each preset is a file in `themes/` with the same `:root` (light) and `.dark` (dark) token blocks as the default, so the light/dark toggle still works:
-
-| Theme | File | Light / dark variants |
-| --- | --- | --- |
-| High Contrast (default) | `index.html` (`#live-theme`) | High Contrast Light / High Contrast Dark (`#000000`) |
-| Normal | `themes/normal.css` | Normal Light / Normal Dark (`#0a0a0a`) |
-
-Choosing a preset loads its file into the Live CSS editor, so you can tweak it there and **Copy CSS** exports it. **Reset** returns to the selected preset. The choice is saved in the browser. Presets are fetched, so they need the local HTTP server, like the Brand checks.
-
-To add a preset, copy `themes/normal.css`, change the values, and add an `<option>` with the file name (without `.css`) to the `#theme-preset` select in `index.html`.
+- [CSS.md](CSS.md) is the design system specification: every token, its light and dark value, and the rules for using them. When the CSS and CSS.md disagree, CSS.md wins.
+- [platform-CSS.md](platform-CSS.md) and [website-CSS.md](website-CSS.md) are CSS.md narrowed to one place each (rules, tokens, buttons, that place's order book) with that place's complete CSS at the end. Give an agent only the file for the place it works on. They are generated from CSS.md; don't edit them by hand.
+- The token blocks are generated from CSS.md's token tables and live in five places that must match: the token section of `styles.css`, the `#live-theme` style and the `#theme-css` textarea in `index.html` (the editor's reset value), and the CSS at the end of `platform-CSS.md` and `website-CSS.md`.
+- Edit the CSS variables in the **Live CSS editor** to preview changes immediately, then use **Copy CSS** to save them. **Reset** returns to the CSS.md values.
+- `--text-default` is the native app's content text; website copy uses `--text-primary`. The **Platform / Website** switch in the header points `--text-default` at `--text-primary` so you can preview website text and icons. `--surface-backdrop` is native-only.
+- Buttons use the six CSS.md variants as plain CSS classes: `button` plus `button-default`, `button-secondary`, `button-inverse`, `button-accent`, `button-danger` or `button-ghost`, and an optional size (`button-sm`, `button-lg`, `button-icon-sm`, `button-icon`, `button-icon-lg`).
+- The order book is shown in both CSS.md styles side by side: **Platform** (flat fill at 0.8 opacity) and **Landing page** (gradient fill).
+- The UI uses TWK Lausanne (`--font-sans`) at weight 400. The font files live in the project root; keep them beside `styles.css`. `--font-mono` names Geist Mono, which is not bundled here, so mono text falls back to the system monospace font.
+- `styles.css` contains the compiled utility styles and component rules from the previous Tailwind setup, renamed to the CSS.md tokens. It is committed, so running the site needs no build step. Edit this file directly when changing component styles or adding utility classes.
+- `app.js` handles tabs, the light/dark toggle, editor, form, icons, dashboard navigation, order books, and trading panel. `brand-checks.js` validates the included brand assets.
 
 Brand asset guidance is in [brand-assets/usage.md](brand-assets/usage.md).
