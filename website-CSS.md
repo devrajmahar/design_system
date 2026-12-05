@@ -255,7 +255,7 @@ One style for every order book on the website: landing-page heroes, feature sect
 | Size text | `text-primary`, on the subtle end of the bar |
 | Muted cell | opacity 0.45 |
 | Price text | `text-secondary` |
-| Edge fade | the book fades to transparent over its last 28% |
+| Edge fade | none: every bar is drawn at full strength |
 
 ## Base rules
 
@@ -562,7 +562,4 @@ html { scrollbar-width: thin; scrollbar-color: var(--text-secondary) var(--surfa
 .book-ratio-ask { background: var(--negative-subtle); color: var(--text-negative); }
 /* Landing page: gradient from the subtle colour at the inner (anchored) end to the full colour at the tip. */
 .order-book [data-book-side="bid"] .book-bar { background: linear-gradient(to left, var(--positive-subtle), var(--positive)); }
-.order-book [data-book-side="ask"] .book-bar { background: linear-gradient(to left, var(--negative-subtle), var(--order-book-negative)); }
-/* The book fades to transparent over its last 28%. */
-.order-book { mask-image: linear-gradient(to bottom, #000 72%, transparent); }
-```
+.order-book [data-book-side="ask"] .book-bar { background: linear-gradient(to left, var(--negative-subtle), var(--order-book-negative)); }```

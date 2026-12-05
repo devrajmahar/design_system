@@ -286,7 +286,7 @@ Used by the order book component and the order book indicator.
 | Size text | `text-primary` |
 | Total text | `text-primary` at opacity 0.45 |
 | Price text | `text-secondary` |
-| Edge fade | each side fades to transparent over its last 28%, away from the spread: asks toward the top, bids toward the bottom |
+| Edge fade | none: every bar is drawn at full strength |
 
 The opacity applies to the bar fill only. Borders and text stay at full opacity.
 
@@ -301,7 +301,7 @@ Used by every order book on the website.
 | Size text | `text-primary`, on the subtle end of the bar |
 | Muted cell | opacity 0.45 |
 | Price text | `text-secondary` |
-| Edge fade | the book fades to transparent over its last 28% |
+| Edge fade | none: every bar is drawn at full strength |
 
 ## Base rules
 

@@ -259,7 +259,7 @@ One style for every order book in the app: the order book component (the depth l
 | Size text | `text-primary` |
 | Total text | `text-primary` at opacity 0.45 |
 | Price text | `text-secondary` |
-| Edge fade | each side fades to transparent over its last 28%, away from the spread: asks toward the top, bids toward the bottom |
+| Edge fade | none: every bar is drawn at full strength |
 
 The opacity applies to the bar fill only. Borders and text stay at full opacity.
 
@@ -576,8 +576,4 @@ html { scrollbar-width: thin; scrollbar-color: var(--text-secondary) var(--surfa
 /* Platform: flat fill at 0.8 opacity. The opacity is on the fill only; border and text stay at full opacity. */
 .order-book .book-bar::before { content: ""; position: absolute; inset: 0; opacity: 0.8; }
 .order-book [data-book-side="bid"] .book-bar::before { background: var(--positive); }
-.order-book [data-book-side="ask"] .book-bar::before { background: var(--order-book-negative); }
-/* Each side fades to transparent over its last 28%, away from the spread. */
-.order-book [data-book-side="ask"] { mask-image: linear-gradient(to bottom, transparent, #000 28%); }
-.order-book [data-book-side="bid"] { mask-image: linear-gradient(to bottom, #000 72%, transparent); }
-```
+.order-book [data-book-side="ask"] .book-bar::before { background: var(--order-book-negative); }```
