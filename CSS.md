@@ -72,7 +72,7 @@ When this file and the CSS disagree, this file wins: fix the CSS. Change both in
 | Token | Light | Dark | Use |
 |---|---|---|---|
 | `--surface-primary` | `#ffffff` | `#000000` | Page background. Pricing cards, inputs' page, inner tiles inside secondary cards. |
-| `--surface-secondary` | `#f0f2f4` | `#0c0c0c` | Raised cards (bento, provider, link cards), panels, secondary buttons. |
+| `--surface-secondary` | `#eeeeee` | `#0c0c0c` | Raised cards (bento, provider, link cards), panels, secondary buttons. |
 | `--surface-control` | `#f5f6f7` | `#191917` | Active segment of a segmented control (billing switch, theme switch). |
 | `--surface-backdrop` | `#e5e5e5` | `#262626` | Native desktop only: the workspace gaps between panels. Never used by the website. |
 
@@ -81,13 +81,13 @@ When this file and the CSS disagree, this file wins: fix the CSS. Change both in
 | Token | Light | Dark | Use |
 |---|---|---|---|
 | `--border-width` | `1px` | `1px` | Every border. Always 1px. |
-| `--border-primary` | `#e5e6e8` | `#333333` | Edge of anything on `surface-primary`: pricing cards, default buttons, segmented controls. |
-| `--border-primary-hover` | `#cfd3d6` | `#444444` | Hover / open state of a `border-primary` edge. Always stronger than rest. |
-| `--border-secondary` | `#e4e7e9` | `#555555` | Edge of anything on `surface-secondary`: secondary buttons, link cards. |
-| `--border-secondary-hover` | `#c4c9cc` | `#888888` | Hover / open state of a `border-secondary` edge. |
+| `--border-primary` | `#c3c3c3` | `#333333` | Edge of anything on `surface-primary`: pricing cards, default buttons, segmented controls. |
+| `--border-primary-hover` | `#9b9b9b` | `#444444` | Hover / open state of a `border-primary` edge. Always stronger than rest. |
+| `--border-secondary` | `#c3c3c3` | `#555555` | Edge of anything on `surface-secondary`: secondary buttons, link cards. |
+| `--border-secondary-hover` | `#8a8a8a` | `#888888` | Hover / open state of a `border-secondary` edge. |
 | `--border-divider` | `#dddddd` | `#222222` | Hairline rules: header and footer rules, list rows, FAQ rows, bento card edges. |
-| `--border-divider-hover` | `#c4c9cc` | `#333333` | Hover state of a `border-divider` edge (bento cards). |
-| `--border-divider-strong` | `#cfd3d6` | `#444444` | Stronger rule inside a card (the pricing card's count row). |
+| `--border-divider-hover` | `#b8b8b8` | `#333333` | Hover state of a `border-divider` edge (bento cards). |
+| `--border-divider-strong` | `#c3c3c3` | `#444444` | Stronger rule inside a card (the pricing card's count row). |
 
 ### Text
 
@@ -111,8 +111,9 @@ When this file and the CSS disagree, this file wins: fix the CSS. Change both in
 | `--hover-bg` | `#f2f2f2` | `#272727` | Hover fill of ghost buttons, menu rows and nav links on `surface-primary`. |
 | `--active-bg` | `#ebebeb` | `#2e2e2e` | Pressed / open fill of the same. |
 | `--hover-bg-subtle` | `color-mix(in srgb, var(--hover-bg) 50%, var(--surface-primary))` | `color-mix(in srgb, var(--hover-bg) 50%, var(--surface-primary))` | Hover / press fill of the `default` button. Lighter than `hover-bg` so the hover border stays dominant. |
-| `--hover-bg-secondary` | `#ededed` | `#424242` | Hover fill of rows on `surface-secondary` layers (menus). |
-| `--active-bg-secondary` | `#e6e6e6` | `#484848` | Pressed / open fill of the same. |
+| `--hover-bg-secondary` | `#dcdcdc` | `#262626` | Hover fill of rows on `surface-secondary` layers (menus). |
+| `--active-bg-secondary` | `#d0d0d0` | `#303030` | Pressed / open fill of the same. |
+| `--hover-bg-secondary-subtle` | `color-mix(in srgb, var(--hover-bg-secondary) 50%, var(--surface-secondary))` | `color-mix(in srgb, var(--hover-bg-secondary) 50%, var(--surface-secondary))` | Hover / press fill of the `secondary` button. Subtler than `hover-bg-secondary` so the hover border stays dominant. |
 | `--disabled-bg` | `#f7f7f7` | `#161616` | Fill of any disabled control. |
 
 ### Accent and focus
@@ -238,7 +239,7 @@ their own disabled tokens, below).
 | Variant | Rest | Hover | Press / open | Disabled | Use for |
 |---|---|---|---|---|---|
 | `default` | `surface-primary` fill, `border-primary` border, `text-primary` text | border `border-primary-hover`, fill `hover-bg-subtle` | border `border-primary-hover`, fill `hover-bg-subtle` | shared disabled | Normal actions |
-| `secondary` | `surface-secondary` fill, `border-secondary` border, `text-primary` text | border `border-secondary-hover` | border `border-secondary-hover` | shared disabled | Secondary actions such as Sign in, selected tabs |
+| `secondary` | `surface-secondary` fill, `border-secondary` border, `text-primary` text | border `border-secondary-hover`, fill `hover-bg-secondary-subtle` | border `border-secondary-hover`, fill `hover-bg-secondary-subtle` | shared disabled | Secondary actions such as Sign in, selected tabs |
 | `inverse` | `button-inverse-bg` fill and border, `button-inverse-text` text | hollow: transparent fill, `text-primary` text and border | same as hover | shared disabled | Main calls to action such as Download and plan buttons |
 | `accent` | `accent` fill, transparent border, `text-inverse` text | fill `accent-hover` | fill `accent-active` | `accent-disabled` fill, `accent-disabled-foreground` text | Accent calls to action (hero Download), market buy |
 | `danger` | `danger` fill, transparent border, `danger-foreground` text | fill `danger-hover` | fill `danger-hover` | `danger-disabled` fill, `danger-disabled-foreground` text | Destructive confirmations and market sell |

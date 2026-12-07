@@ -6,19 +6,19 @@
 :root {
   /* Surfaces */
   --surface-primary: #ffffff;
-  --surface-secondary: #f0f2f4;
+  --surface-secondary: #eeeeee;
   --surface-control: #f5f6f7;
   --surface-backdrop: #e5e5e5;
 
   /* Borders */
   --border-width: 1px;
-  --border-primary: #e5e6e8;
-  --border-primary-hover: #cfd3d6;
-  --border-secondary: #e4e7e9;
-  --border-secondary-hover: #c4c9cc;
+  --border-primary: #c3c3c3;
+  --border-primary-hover: #9b9b9b;
+  --border-secondary: #c3c3c3;
+  --border-secondary-hover: #8a8a8a;
   --border-divider: #dddddd;
-  --border-divider-hover: #c4c9cc;
-  --border-divider-strong: #cfd3d6;
+  --border-divider-hover: #b8b8b8;
+  --border-divider-strong: #c3c3c3;
 
   /* Text */
   --text-primary: #262521;
@@ -36,8 +36,9 @@
   --hover-bg: #f2f2f2;
   --active-bg: #ebebeb;
   --hover-bg-subtle: color-mix(in srgb, var(--hover-bg) 50%, var(--surface-primary));
-  --hover-bg-secondary: #ededed;
-  --active-bg-secondary: #e6e6e6;
+  --hover-bg-secondary: #dcdcdc;
+  --active-bg-secondary: #d0d0d0;
+  --hover-bg-secondary-subtle: color-mix(in srgb, var(--hover-bg-secondary) 50%, var(--surface-secondary));
   --disabled-bg: #f7f7f7;
 
   /* Accent and focus */
@@ -150,8 +151,8 @@
   /* Interaction fills */
   --hover-bg: #272727;
   --active-bg: #2e2e2e;
-  --hover-bg-secondary: #424242;
-  --active-bg-secondary: #484848;
+  --hover-bg-secondary: #262626;
+  --active-bg-secondary: #303030;
   --disabled-bg: #161616;
 
   /* Accent and focus */
@@ -283,7 +284,7 @@ html{--lightningcss-light:initial;--lightningcss-dark: ;color-scheme:light;scrol
 /* Dropdowns are secondary buttons: hover strengthens the border to --border-secondary-hover.
    A locked dropdown keeps its border, like a disabled button. */
 .ticket-select { border-color: var(--border-secondary); background: var(--surface-secondary); }
-.ticket-select:hover { border-color: var(--border-secondary-hover); }
+.ticket-select:hover { border-color: var(--border-secondary-hover); background: var(--hover-bg-secondary-subtle); }
 .ticket-oco:disabled .ticket-select { border-color: var(--border-secondary); background: var(--disabled-bg); }
 .ticket-select::after {
   content: "";
@@ -506,12 +507,31 @@ html[data-token-target="web"] { --text-default: var(--text-primary); }
   border-color: var(--border-secondary);
   background-color: var(--surface-secondary);
 }
-.ui-tab-normal[aria-selected="true"]:hover { border-color: var(--border-secondary-hover); }
+.ui-tab-normal[aria-selected="true"]:hover,
+.ui-tab-normal[aria-selected="true"]:active {
+  border-color: var(--border-secondary-hover);
+  background-color: var(--hover-bg-secondary-subtle);
+}
 
 /* On --surface-secondary, point --hover-bg and --active-bg at the flat secondary interaction tokens. */
 :is(.ui-menu, .button-secondary, .ticket-field, .ticket-select, [data-panel="Dashboard"] aside, input.bg-surface-secondary) {
   --hover-bg: var(--hover-bg-secondary);
   --active-bg: var(--active-bg-secondary);
+}
+
+/* Interactive icon tiles in States & Icons: keep borders dominant on hover and pressed states. */
+[data-panel="States & Icons"] button[aria-pressed] {
+  border-color: var(--border-primary);
+  background-color: var(--surface-primary);
+}
+[data-panel="States & Icons"] button[aria-pressed]:hover {
+  border-color: var(--border-primary-hover);
+  background-color: var(--hover-bg-subtle);
+}
+[data-panel="States & Icons"] button[aria-pressed]:active,
+[data-panel="States & Icons"] button[aria-pressed="true"] {
+  border-color: color-mix(in srgb, var(--border-primary-hover) 50%, var(--border-secondary-hover));
+  background-color: var(--active-bg);
 }
 
 /* Focus (CSS.md rule 6): keyboard focus draws a 1px --ring-primary outline inset by 1px, so it sits on
@@ -574,7 +594,7 @@ html { scrollbar-width: thin; scrollbar-color: var(--text-secondary) var(--surfa
   .button-default:hover, .button-default:active, .button-default[aria-expanded="true"] { border-color: var(--border-primary-hover); background: var(--hover-bg-subtle); }
 
   .button-secondary { border-color: var(--border-secondary); background: var(--surface-secondary); color: var(--text-primary); }
-  .button-secondary:hover, .button-secondary:active, .button-secondary[aria-expanded="true"] { border-color: var(--border-secondary-hover); }
+  .button-secondary:hover, .button-secondary:active, .button-secondary[aria-expanded="true"] { border-color: var(--border-secondary-hover); background: var(--hover-bg-secondary-subtle); }
 
   .button-inverse { border-color: var(--button-inverse-bg); background: var(--button-inverse-bg); color: var(--button-inverse-text); }
   .button-inverse:hover, .button-inverse:active { border-color: var(--text-primary); background: transparent; color: var(--text-primary); }
