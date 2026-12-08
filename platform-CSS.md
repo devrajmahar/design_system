@@ -189,6 +189,12 @@ This file follows `CSS.md`, the shared specification. When `CSS.md` changes, upd
 | `--swatch-default` | `var(--swatch-blue)` | `var(--swatch-blue)` | The swatch a new color choice starts with. |
 | `--session-plan-level` | `#f5a623` | `#f5a623` | Session-plan chart level line. |
 
+### Chart
+
+| Token | Light | Dark | Use |
+|---|---|---|---|
+| `--crosshair` | `#a8a8a8` | `#494949` | Chart crosshair lines. |
+
 ### Radius (same in both themes)
 
 | Token | Value | Use |
@@ -394,6 +400,9 @@ The complete platform stylesheet: tokens, base rules, buttons, and the order boo
   --swatch-default: var(--swatch-blue);
   --session-plan-level: #f5a623;
 
+  /* Chart */
+  --crosshair: #a8a8a8;
+
   /* Radius */
   --radius-xs: 1px;
   --radius-sm: 2px;
@@ -475,6 +484,9 @@ The complete platform stylesheet: tokens, base rules, buttons, and the order boo
   --button-fill-active: #adadad;
   --button-fill-foreground: #282828;
   --button-fill-subtle: #1d1d1d;
+
+  /* Chart */
+  --crosshair: #494949;
 }
 
 /* Base rules */
