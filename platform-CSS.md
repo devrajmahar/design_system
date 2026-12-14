@@ -47,8 +47,9 @@ This file follows `CSS.md`, the shared specification. When `CSS.md` changes, upd
 10. **Pair fills with their text token:** `accent` with `text-inverse`, `danger` with
     `danger-foreground`, `positive-subtle` with `text-positive`, `negative-subtle` with
     `text-negative`.
-11. **Market colors.** `positive` is bullish, `negative` is bearish (text: `text-positive` /
-    `text-negative`). Never `accent` or `danger`.
+11. **Positive and negative colors.** Set `positive` and `negative` once for charts, depth bars and status fills.
+    The text tokens `text-positive` and `text-negative` reference those same colors.
+    Danger actions and errors use `negative`.
 12. **Buy and sell are actions, not data.** A market buy is the `accent` button and a market sell
     is the `danger` button.
 13. **`surface-backdrop`** paints the desktop workspace gaps between panels.
@@ -89,9 +90,9 @@ This file follows `CSS.md`, the shared specification. When `CSS.md` changes, upd
 | `--text-dim` | `#8d9092` | `#777777` | Small labels and inactive controls (unselected segments, dates, bylines). |
 | `--text-default` | `#262521` | `#c1c1c1` | App content text. |
 | `--text-inverse` | `#ffffff` | `#ffffff` | Text on `accent` fills. |
-| `--text-positive` | `#1f8a5e` | `#3cc981` | Gains, positive KPIs, success chips. |
-| `--text-negative` | `#f23645` | `#f23645` | Losses. |
-| `--text-danger` | `var(--danger)` | `#ffa2a2` | Error text. |
+| `--text-positive` | `var(--positive)` | `var(--positive)` | Gains, positive KPIs, success chips. |
+| `--text-negative` | `var(--negative)` | `var(--negative)` | Losses. |
+| `--text-danger` | `var(--text-negative)` | `var(--text-negative)` | Error text. |
 | `--text-warning` | `#ff6900` | `#ffb86a` | Warning text. |
 
 ### Interaction fills
@@ -122,16 +123,16 @@ This file follows `CSS.md`, the shared specification. When `CSS.md` changes, upd
 
 | Token | Light | Dark | Use |
 |---|---|---|---|
-| `--danger` | `#f7525f` | `#f7525f` | Danger button fill, invalid-field border. |
-| `--danger-hover` | `#e5404d` | `#f96a75` | Danger button hover (darker in light, lighter in dark). |
-| `--danger-disabled` | `#ffc9c9` | `#6b3135` | Disabled danger fill. |
-| `--danger-disabled-foreground` | `#ffa2a2` | `#d0646c` | Text on a disabled danger fill. |
-| `--danger-ring` | `#ffc9c9` | `#c10007` | 3px halo around an invalid field. |
+| `--danger` | `var(--negative)` | `var(--negative)` | Danger button fill, invalid-field border. |
+| `--danger-hover` | `color-mix(in srgb, var(--danger) 90%, black)` | `color-mix(in srgb, var(--danger) 85%, white)` | Danger button hover (darker in light, lighter in dark). |
+| `--danger-disabled` | `color-mix(in srgb, var(--danger) 25%, var(--surface-primary))` | `color-mix(in srgb, var(--danger) 35%, var(--surface-primary))` | Disabled danger fill. |
+| `--danger-disabled-foreground` | `color-mix(in srgb, var(--danger) 65%, var(--surface-primary))` | `color-mix(in srgb, var(--danger) 70%, var(--surface-primary))` | Text on a disabled danger fill. |
+| `--danger-ring` | `color-mix(in srgb, var(--danger) 25%, var(--surface-primary))` | `color-mix(in srgb, var(--danger) 45%, var(--surface-primary))` | 3px halo around an invalid field. |
 | `--danger-foreground` | `#ffffff` | `#ffffff` | Text on a danger fill. |
 | `--warning` | `#ff6900` | `#ff6900` | Flatten action and warning fills. |
 | `--warning-hover` | `#e05c00` | `#ff7b1f` | Hover of a warning fill. |
 | `--warning-foreground` | `#ffffff` | `#ffffff` | Text on a warning fill. |
-| `--warning-subtle` | `#ffedd4` | `#7e2a0c` | Warning callout background. |
+| `--warning-subtle` | `color-mix(in srgb, var(--warning) 12%, var(--surface-primary))` | `color-mix(in srgb, var(--warning) 20%, var(--surface-primary))` | Warning callout background. |
 
 ### Inverse button and pricing
 
@@ -144,25 +145,25 @@ This file follows `CSS.md`, the shared specification. When `CSS.md` changes, upd
 | `--text-plan-plus` | `#1f6fc1` | `#68a5df` | Plus plan name. |
 | `--text-plan-pro` | `#9a6200` | `#d4a65a` | Pro plan name. |
 | `--text-plan-ultra` | `#7a3fc4` | `#b48ae6` | Ultra plan name. |
-| `--text-plan-price-free` | `#007d54` | `#00c987` | The `$0` price. |
+| `--text-plan-price-free` | `var(--text-positive)` | `var(--text-positive)` | The `$0` price. |
 
 ### Positive and negative
 
 | Token | Light | Dark | Use |
 |---|---|---|---|
-| `--positive` | `#55b891` | `#55b891` | Bullish. |
-| `--positive-subtle` | `#e5f8ef` | `#142a21` | Bullish, subtle fill. |
-| `--negative` | `#b95d6f` | `#b95d6f` | Bearish. |
-| `--negative-subtle` | `#f6e3e7` | `#2e171c` | Bearish, subtle fill. |
+| `--positive` | `#089981` | `#089981` | Positive. |
+| `--positive-subtle` | `color-mix(in srgb, var(--positive) 12%, var(--surface-primary))` | `color-mix(in srgb, var(--positive) 20%, var(--surface-primary))` | Success and gain backgrounds. |
+| `--negative` | `#F7525F` | `#F7525F` | Negative. |
+| `--negative-subtle` | `color-mix(in srgb, var(--negative) 12%, var(--surface-primary))` | `color-mix(in srgb, var(--negative) 20%, var(--surface-primary))` | Error and loss backgrounds. |
 
 ### Accent palette
 
 | Token | Light | Dark | Use |
 |---|---|---|---|
 | `--indigo` | `#615fff` | `#615fff` | Feature tone. |
-| `--indigo-subtle` | `#e0e7ff` | `#312c85` |  |
+| `--indigo-subtle` | `color-mix(in srgb, var(--indigo) 12%, var(--surface-primary))` | `color-mix(in srgb, var(--indigo) 20%, var(--surface-primary))` |  |
 | `--purple` | `#ad46ff` | `#ad46ff` | Feature tone. |
-| `--purple-subtle` | `#f3e8ff` | `#59168b` |  |
+| `--purple-subtle` | `color-mix(in srgb, var(--purple) 12%, var(--surface-primary))` | `color-mix(in srgb, var(--purple) 20%, var(--surface-primary))` |  |
 
 ### Native neutral fill
 
@@ -181,8 +182,8 @@ This file follows `CSS.md`, the shared specification. When `CSS.md` changes, upd
 | `--swatch-gray` | `#6b7280` | `#6b7280` |  |
 | `--swatch-blue` | `#335cff` | `#335cff` |  |
 | `--swatch-orange` | `#ff7a45` | `#ff7a45` |  |
-| `--swatch-red` | `#fb3748` | `#fb3748` |  |
-| `--swatch-green` | `#18b66a` | `#18b66a` |  |
+| `--swatch-red` | `var(--negative)` | `var(--negative)` |  |
+| `--swatch-green` | `var(--text-positive)` | `var(--text-positive)` |  |
 | `--swatch-amber` | `#f5a623` | `#f5a623` |  |
 | `--swatch-violet` | `#7c4dff` | `#7c4dff` |  |
 | `--swatch-sky` | `#45b8f2` | `#45b8f2` |  |
@@ -255,27 +256,30 @@ are drawn identically, and so are order book asks and footprint sell cells.
 
 | Part | Light | Dark |
 |---|---|---|
-| Bid / buy bar | `positive` fill at opacity 0.8, `border-width` border in `positive` | same as light |
-| Ask / sell bar | `#ffacbf` fill at opacity 0.8, `border-width` border in `#ffacbf` | `negative` fill at opacity 0.8, `border-width` border in `negative` |
-| Number on a bar | `text-primary` | same as light |
+| Bid / buy bar | `positive` | `positive` |
+| Ask / sell bar | `negative` | `negative` |
+| Number on a bar | `text-primary` | `text-primary` |
 
-Bars have square corners (no radius), a 2px gap between rows, and no fade or gradient. The opacity
-applies to the bar fill only; borders and text stay at full opacity. The light ask colour `#ffacbf` is
-the one literal value in either chart, and it applies only to these bars: bearish candles and falling
-indicators use `negative` in both themes.
-
-### Text
+Use a flat fill of the side color at 0.6 opacity with no border and no gradient.
+Keep square corners, a 2px row gap and full opacity on volume numbers. Candlesticks remain solid.
 
 | Chart | Text |
 |---|---|
-| Order book | Size `text-primary`; total `text-primary` at opacity 0.45; price `text-secondary`; mid price `text-positive` |
+| Order book | Price, size and total use `text-primary` at full opacity. Mid price uses `text-positive`. |
 | Footprint | `text-primary` for every number (buy and sell volumes, price labels). No other text token and no opacity |
 
 ### What may differ
 
 Row height, bar length scale, padding, font size and where a bar is anchored (the order book anchors
 bars on the right edge; the footprint anchors buy and sell bars on either side of the price's centre
-line). Nothing else: colours, opacity, borders, corners, gaps and text tokens stay as above.
+line). Nothing else: colours, opacity, corners, gaps and text tokens stay as above.
+
+## Alerts and tags
+
+Apply `.status-tint` with the matching text token and set `--status-fill` to the corresponding
+`-subtle` token. Keep text and icons at full opacity, with no border. Use the `-subtle` token
+directly as the fill (12% of the tone color mixed with the primary surface in light mode and 20%
+in dark mode). The buy/sell ratio strip under the order book uses the same fill treatment.
 
 ## Base rules
 
@@ -324,9 +328,9 @@ The complete platform stylesheet: tokens, base rules, buttons, and the order boo
   --text-dim: #8d9092;
   --text-default: #262521;
   --text-inverse: #ffffff;
-  --text-positive: #1f8a5e;
-  --text-negative: #f23645;
-  --text-danger: var(--danger);
+  --text-positive: var(--positive);
+  --text-negative: var(--negative);
+  --text-danger: var(--text-negative);
   --text-warning: #ff6900;
 
   /* Interaction fills */
@@ -348,16 +352,16 @@ The complete platform stylesheet: tokens, base rules, buttons, and the order boo
   --ring-primary: var(--accent);
 
   /* Danger and warning */
-  --danger: #f7525f;
-  --danger-hover: #e5404d;
-  --danger-disabled: #ffc9c9;
-  --danger-disabled-foreground: #ffa2a2;
-  --danger-ring: #ffc9c9;
+  --danger: var(--negative);
+  --danger-hover: color-mix(in srgb, var(--danger) 90%, black);
+  --danger-disabled: color-mix(in srgb, var(--danger) 25%, var(--surface-primary));
+  --danger-disabled-foreground: color-mix(in srgb, var(--danger) 65%, var(--surface-primary));
+  --danger-ring: color-mix(in srgb, var(--danger) 25%, var(--surface-primary));
   --danger-foreground: #ffffff;
   --warning: #ff6900;
   --warning-hover: #e05c00;
   --warning-foreground: #ffffff;
-  --warning-subtle: #ffedd4;
+  --warning-subtle: color-mix(in srgb, var(--warning) 12%, var(--surface-primary));
 
   /* Inverse button and pricing */
   --button-inverse-bg: #0b110d;
@@ -367,19 +371,19 @@ The complete platform stylesheet: tokens, base rules, buttons, and the order boo
   --text-plan-plus: #1f6fc1;
   --text-plan-pro: #9a6200;
   --text-plan-ultra: #7a3fc4;
-  --text-plan-price-free: #007d54;
+  --text-plan-price-free: var(--text-positive);
 
   /* Positive and negative */
-  --positive: #55b891;
-  --positive-subtle: #e5f8ef;
-  --negative: #b95d6f;
-  --negative-subtle: #f6e3e7;
+  --positive: #089981;
+  --positive-subtle: color-mix(in srgb, var(--positive) 12%, var(--surface-primary));
+  --negative: #F7525F;
+  --negative-subtle: color-mix(in srgb, var(--negative) 12%, var(--surface-primary));
 
   /* Accent palette */
   --indigo: #615fff;
-  --indigo-subtle: #e0e7ff;
+  --indigo-subtle: color-mix(in srgb, var(--indigo) 12%, var(--surface-primary));
   --purple: #ad46ff;
-  --purple-subtle: #f3e8ff;
+  --purple-subtle: color-mix(in srgb, var(--purple) 12%, var(--surface-primary));
 
   /* Native neutral fill */
   --button-fill: #161616;
@@ -392,8 +396,8 @@ The complete platform stylesheet: tokens, base rules, buttons, and the order boo
   --swatch-gray: #6b7280;
   --swatch-blue: #335cff;
   --swatch-orange: #ff7a45;
-  --swatch-red: #fb3748;
-  --swatch-green: #18b66a;
+  --swatch-red: var(--negative);
+  --swatch-green: var(--text-positive);
   --swatch-amber: #f5a623;
   --swatch-violet: #7c4dff;
   --swatch-sky: #45b8f2;
@@ -436,8 +440,6 @@ The complete platform stylesheet: tokens, base rules, buttons, and the order boo
   --text-tertiary: #777777;
   --text-dim: #777777;
   --text-default: #c1c1c1;
-  --text-positive: #3cc981;
-  --text-danger: #ffa2a2;
   --text-warning: #ffb86a;
 
   /* Interaction fills */
@@ -453,12 +455,12 @@ The complete platform stylesheet: tokens, base rules, buttons, and the order boo
   --accent-subtle: color-mix(in srgb, var(--accent) 22%, var(--surface-primary));
 
   /* Danger and warning */
-  --danger-hover: #f96a75;
-  --danger-disabled: #6b3135;
-  --danger-disabled-foreground: #d0646c;
-  --danger-ring: #c10007;
+  --danger-hover: color-mix(in srgb, var(--danger) 85%, white);
+  --danger-disabled: color-mix(in srgb, var(--danger) 35%, var(--surface-primary));
+  --danger-disabled-foreground: color-mix(in srgb, var(--danger) 70%, var(--surface-primary));
+  --danger-ring: color-mix(in srgb, var(--danger) 45%, var(--surface-primary));
   --warning-hover: #ff7b1f;
-  --warning-subtle: #7e2a0c;
+  --warning-subtle: color-mix(in srgb, var(--warning) 20%, var(--surface-primary));
 
   /* Inverse button and pricing */
   --button-inverse-bg: #ffffff;
@@ -468,15 +470,14 @@ The complete platform stylesheet: tokens, base rules, buttons, and the order boo
   --text-plan-plus: #68a5df;
   --text-plan-pro: #d4a65a;
   --text-plan-ultra: #b48ae6;
-  --text-plan-price-free: #00c987;
 
   /* Positive and negative */
-  --positive-subtle: #142a21;
-  --negative-subtle: #2e171c;
+  --positive-subtle: color-mix(in srgb, var(--positive) 20%, var(--surface-primary));
+  --negative-subtle: color-mix(in srgb, var(--negative) 20%, var(--surface-primary));
 
   /* Accent palette */
-  --indigo-subtle: #312c85;
-  --purple-subtle: #59168b;
+  --indigo-subtle: color-mix(in srgb, var(--indigo) 20%, var(--surface-primary));
+  --purple-subtle: color-mix(in srgb, var(--purple) 20%, var(--surface-primary));
 
   /* Native neutral fill */
   --button-fill: #d6d6d6;
@@ -504,6 +505,13 @@ body {
 html { scrollbar-width: thin; scrollbar-color: var(--text-secondary) var(--surface-primary); }
 @media (prefers-reduced-motion: reduce) {
   *, ::before, ::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}
+
+/* Alerts, tags and the buy/sell ratio strip keep their text at full opacity, with no border. */
+.status-tint,
+.book-ratio-bid,
+.book-ratio-ask {
+  background-color: var(--status-fill);
 }
 
 /* Buttons: six variants (default, secondary, inverse, accent, danger, ghost) and sizes. */
@@ -573,29 +581,21 @@ html { scrollbar-width: thin; scrollbar-color: var(--text-secondary) var(--surfa
      .footprint > row (one per price) > [data-book-side="ask"] (sell cell) + [data-book-side="bid"]
        (buy cell); each cell holds .book-bar (width from its volume) and the volume number. */
 
-/* Shared bars: square corners, 1px border at full opacity, flat fill at 0.8 opacity on the fill only.
-   Bid / buy: --positive in both themes. Ask / sell: #ffacbf in light, --negative in dark. */
-:is(.order-book, .footprint) .book-bar { position: absolute; border: var(--border-width) solid; }
-:is(.order-book, .footprint) .book-bar::before { content: ""; position: absolute; inset: 0; opacity: 0.8; }
-:is(.order-book, .footprint) [data-book-side="bid"] .book-bar { border-color: var(--positive); }
-:is(.order-book, .footprint) [data-book-side="bid"] .book-bar::before { background: var(--positive); }
-:is(.order-book, .footprint) [data-book-side="ask"] .book-bar { border-color: #ffacbf; }
-:is(.order-book, .footprint) [data-book-side="ask"] .book-bar::before { background: #ffacbf; }
-.dark :is(.order-book, .footprint) [data-book-side="ask"] .book-bar { border-color: var(--negative); }
-.dark :is(.order-book, .footprint) [data-book-side="ask"] .book-bar::before { background: var(--negative); }
+/* Shared depth bars: flat side-color fills at 0.6 opacity, no borders. */
+:is(.order-book, .footprint) .book-bar { position: absolute; opacity: 0.6; }
+:is(.order-book, .footprint) [data-book-side="bid"] .book-bar { background: var(--positive); }
+:is(.order-book, .footprint) [data-book-side="ask"] .book-bar { background: var(--negative); }
 
 /* Order book: sizing and text. Bars anchor on the right edge; 2px gap between bars. */
 .order-book [data-book-side] > * { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: center; height: 24px; padding: 0 12px; font-variant-numeric: tabular-nums; }
 .order-book .book-price, .order-book .book-size, .order-book .book-total { position: relative; }
 .order-book .book-size, .order-book .book-total { text-align: right; }
 .order-book .book-bar { top: 1px; bottom: 1px; right: 0; transition: width 300ms; }
-.order-book .book-price { color: var(--text-secondary); }
-.order-book .book-size { color: var(--text-primary); }
-.order-book .book-total { color: var(--text-primary); opacity: 0.45; }
+.order-book :is(.book-price, .book-size, .book-total) { color: var(--text-primary); }
 .order-book .book-mid { color: var(--text-positive); }
-/* Buy / sell ratio under the book: subtle fills paired with their text tokens. */
-.book-ratio-bid { background: var(--positive-subtle); color: var(--text-positive); }
-.book-ratio-ask { background: var(--negative-subtle); color: var(--text-negative); }
+/* Buy / sell ratio under the book: same fill treatment as alerts and tags. */
+.book-ratio-bid { --status-fill: var(--positive-subtle); color: var(--text-positive); }
+.book-ratio-ask { --status-fill: var(--negative-subtle); color: var(--text-negative); }
 
 /* Footprint: sizing and text. Sell bars anchor on the centre line from the left cell, buy bars from
    the right cell; 2px gap between rows and cells. Every number is --text-primary, no opacity. */

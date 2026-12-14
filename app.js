@@ -377,7 +377,7 @@ async function runChecks() {
         const item = document.createElement('li');
         item.className = 'flex gap-2.5 px-3 py-2';
         const mark = document.createElement('span');
-        mark.className = `inline-grid size-4 shrink-0 place-items-center rounded-circle text-[10px] font-medium ${check.ok ? 'bg-positive text-text-inverse' : 'bg-danger text-danger-foreground'}`;
+        mark.className = `inline-grid size-4 shrink-0 place-items-center rounded-circle text-[10px] font-medium ${check.ok ? 'bg-positive text-surface-primary' : 'bg-danger text-danger-foreground'}`;
         mark.textContent = check.ok ? '✓' : '✕';
         mark.setAttribute('aria-label', check.ok ? 'pass' : 'fail');
         const details = document.createElement('div');

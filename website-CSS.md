@@ -53,8 +53,9 @@ This file follows `CSS.md`, the shared specification. When `CSS.md` changes, upd
 11. **Pair fills with their text token:** `accent` with `text-inverse`, `danger` with
     `danger-foreground`, `positive-subtle` with `text-positive`, `negative-subtle` with
     `text-negative`.
-12. **Market colors.** `positive` is bullish, `negative` is bearish (text: `text-positive` /
-    `text-negative`). Never `accent` or `danger`.
+12. **Positive and negative colors.** Set `positive` and `negative` once for charts, depth bars and status fills.
+    The text tokens `text-positive` and `text-negative` reference those same colors.
+    Danger actions and errors use `negative`.
 13. **Buy and sell are actions, not data.** A market buy is the `accent` button and a market sell
     is the `danger` button.
 14. **Native-only tokens are not part of the website.** `surface-backdrop`, `text-default` and the
@@ -94,9 +95,9 @@ This file follows `CSS.md`, the shared specification. When `CSS.md` changes, upd
 | `--text-tertiary` | `#999999` | `#777777` | Icons beside text, axis labels, disabled text. |
 | `--text-dim` | `#8d9092` | `#777777` | Small labels and inactive controls (unselected segments, dates, bylines). |
 | `--text-inverse` | `#ffffff` | `#ffffff` | Text on `accent` fills. |
-| `--text-positive` | `#1f8a5e` | `#3cc981` | Gains, positive KPIs, success chips. |
-| `--text-negative` | `#f23645` | `#f23645` | Losses. |
-| `--text-danger` | `var(--danger)` | `#ffa2a2` | Error text. |
+| `--text-positive` | `var(--positive)` | `var(--positive)` | Gains, positive KPIs, success chips. |
+| `--text-negative` | `var(--negative)` | `var(--negative)` | Losses. |
+| `--text-danger` | `var(--text-negative)` | `var(--text-negative)` | Error text. |
 | `--text-warning` | `#ff6900` | `#ffb86a` | Warning text. |
 
 ### Interaction fills
@@ -127,16 +128,16 @@ This file follows `CSS.md`, the shared specification. When `CSS.md` changes, upd
 
 | Token | Light | Dark | Use |
 |---|---|---|---|
-| `--danger` | `#f7525f` | `#f7525f` | Danger button fill, invalid-field border. |
-| `--danger-hover` | `#e5404d` | `#f96a75` | Danger button hover (darker in light, lighter in dark). |
-| `--danger-disabled` | `#ffc9c9` | `#6b3135` | Disabled danger fill. |
-| `--danger-disabled-foreground` | `#ffa2a2` | `#d0646c` | Text on a disabled danger fill. |
-| `--danger-ring` | `#ffc9c9` | `#c10007` | 3px halo around an invalid field. |
+| `--danger` | `var(--negative)` | `var(--negative)` | Danger button fill, invalid-field border. |
+| `--danger-hover` | `color-mix(in srgb, var(--danger) 90%, black)` | `color-mix(in srgb, var(--danger) 85%, white)` | Danger button hover (darker in light, lighter in dark). |
+| `--danger-disabled` | `color-mix(in srgb, var(--danger) 25%, var(--surface-primary))` | `color-mix(in srgb, var(--danger) 35%, var(--surface-primary))` | Disabled danger fill. |
+| `--danger-disabled-foreground` | `color-mix(in srgb, var(--danger) 65%, var(--surface-primary))` | `color-mix(in srgb, var(--danger) 70%, var(--surface-primary))` | Text on a disabled danger fill. |
+| `--danger-ring` | `color-mix(in srgb, var(--danger) 25%, var(--surface-primary))` | `color-mix(in srgb, var(--danger) 45%, var(--surface-primary))` | 3px halo around an invalid field. |
 | `--danger-foreground` | `#ffffff` | `#ffffff` | Text on a danger fill. |
 | `--warning` | `#ff6900` | `#ff6900` | Flatten action and warning fills. |
 | `--warning-hover` | `#e05c00` | `#ff7b1f` | Hover of a warning fill. |
 | `--warning-foreground` | `#ffffff` | `#ffffff` | Text on a warning fill. |
-| `--warning-subtle` | `#ffedd4` | `#7e2a0c` | Warning callout background. |
+| `--warning-subtle` | `color-mix(in srgb, var(--warning) 12%, var(--surface-primary))` | `color-mix(in srgb, var(--warning) 20%, var(--surface-primary))` | Warning callout background. |
 
 ### Inverse button and pricing
 
@@ -149,25 +150,25 @@ This file follows `CSS.md`, the shared specification. When `CSS.md` changes, upd
 | `--text-plan-plus` | `#1f6fc1` | `#68a5df` | Plus plan name. |
 | `--text-plan-pro` | `#9a6200` | `#d4a65a` | Pro plan name. |
 | `--text-plan-ultra` | `#7a3fc4` | `#b48ae6` | Ultra plan name. |
-| `--text-plan-price-free` | `#007d54` | `#00c987` | The `$0` price. |
+| `--text-plan-price-free` | `var(--text-positive)` | `var(--text-positive)` | The `$0` price. |
 
 ### Positive and negative
 
 | Token | Light | Dark | Use |
 |---|---|---|---|
-| `--positive` | `#55b891` | `#55b891` | Bullish. |
-| `--positive-subtle` | `#e5f8ef` | `#142a21` | Bullish, subtle fill. |
-| `--negative` | `#b95d6f` | `#b95d6f` | Bearish. |
-| `--negative-subtle` | `#f6e3e7` | `#2e171c` | Bearish, subtle fill. |
+| `--positive` | `#089981` | `#089981` | Positive. |
+| `--positive-subtle` | `color-mix(in srgb, var(--positive) 12%, var(--surface-primary))` | `color-mix(in srgb, var(--positive) 20%, var(--surface-primary))` | Success and gain backgrounds. |
+| `--negative` | `#F7525F` | `#F7525F` | Negative. |
+| `--negative-subtle` | `color-mix(in srgb, var(--negative) 12%, var(--surface-primary))` | `color-mix(in srgb, var(--negative) 20%, var(--surface-primary))` | Error and loss backgrounds. |
 
 ### Accent palette
 
 | Token | Light | Dark | Use |
 |---|---|---|---|
 | `--indigo` | `#615fff` | `#615fff` | Feature tone. |
-| `--indigo-subtle` | `#e0e7ff` | `#312c85` |  |
+| `--indigo-subtle` | `color-mix(in srgb, var(--indigo) 12%, var(--surface-primary))` | `color-mix(in srgb, var(--indigo) 20%, var(--surface-primary))` |  |
 | `--purple` | `#ad46ff` | `#ad46ff` | Feature tone. |
-| `--purple-subtle` | `#f3e8ff` | `#59168b` |  |
+| `--purple-subtle` | `color-mix(in srgb, var(--purple) 12%, var(--surface-primary))` | `color-mix(in srgb, var(--purple) 20%, var(--surface-primary))` |  |
 
 ### Color choices (same in both themes)
 
@@ -176,8 +177,8 @@ This file follows `CSS.md`, the shared specification. When `CSS.md` changes, upd
 | `--swatch-gray` | `#6b7280` | `#6b7280` |  |
 | `--swatch-blue` | `#335cff` | `#335cff` |  |
 | `--swatch-orange` | `#ff7a45` | `#ff7a45` |  |
-| `--swatch-red` | `#fb3748` | `#fb3748` |  |
-| `--swatch-green` | `#18b66a` | `#18b66a` |  |
+| `--swatch-red` | `var(--negative)` | `var(--negative)` |  |
+| `--swatch-green` | `var(--text-positive)` | `var(--text-positive)` |  |
 | `--swatch-amber` | `#f5a623` | `#f5a623` |  |
 | `--swatch-violet` | `#7c4dff` | `#7c4dff` |  |
 | `--swatch-sky` | `#45b8f2` | `#45b8f2` |  |
@@ -196,21 +197,6 @@ This file follows `CSS.md`, the shared specification. When `CSS.md` changes, upd
 | `--radius-2xl` | `10px` | Hero product frame. |
 | `--radius-full` | `9999px` | Pills, toggle tracks, and track tabs (the track and each tab). |
 | `--radius-circle` | `50%` | Dots, avatars, round icons. |
-
-### Typography (same in both themes)
-
-| Token | Value | Use |
-|---|---|---|
-| `--font-sans` | `"TWK Lausanne", sans-serif` | Body and UI text. |
-| `--font-mono` | `"Geist Mono", monospace` | Numbers, code, tickers, timestamps. |
-| `--font-weight-normal` | `400` | Body text. |
-| `--font-weight-emphasis` | `700` | Emphasis. |
-| `--font-weight-strong` | `700` | Strong emphasis. |
-| `--font-feature-tabular-numerals` | `"tnum"` | Enable on numbers that change in place (prices, timers). |
-
-Fonts: TWK Lausanne 400 and 700 (`woff2`) and Geist Mono 400, 500 and 700 (`ttf`), all
-`font-display: swap`. Files live in `src/styles/assets/fonts/`. The website also uses Season Mix
-for the brand wordmark only.
 
 ## Buttons
 
@@ -241,10 +227,17 @@ Segmented controls (billing switch, theme switch) are not buttons: a `border-pri
 4px padding at `radius-df`; the selected segment is `surface-control` with `text-primary` text, the
 others `text-dim`, turning `text-primary` on hover.
 
+## Alerts and tags
+
+Apply `.status-tint` with the matching text token and set `--status-fill` to the corresponding
+`-subtle` token. Keep text and icons at full opacity, with no border. Use the `-subtle` token
+directly as the fill (12% of the tone color mixed with the primary surface in light mode and 20%
+in dark mode).
+
 ## Base rules
 
 - `box-sizing: border-box` everywhere.
-- Page background `surface-primary`, body font `font-sans` at `font-weight-normal`, antialiased.
+- Page background `surface-primary`, antialiased.
 - Focus: `:focus-visible` draws a 1px `ring-primary` outline inset by 1px.
 - Text selection: `accent` at 30% opacity.
 - Unstyled form fields: `border-secondary` border on `surface-secondary`, placeholder
@@ -296,9 +289,9 @@ The complete website stylesheet: tokens, base rules and buttons. Copy it as is.
   --text-tertiary: #999999;
   --text-dim: #8d9092;
   --text-inverse: #ffffff;
-  --text-positive: #1f8a5e;
-  --text-negative: #f23645;
-  --text-danger: var(--danger);
+  --text-positive: var(--positive);
+  --text-negative: var(--negative);
+  --text-danger: var(--text-negative);
   --text-warning: #ff6900;
 
   /* Interaction fills */
@@ -320,16 +313,16 @@ The complete website stylesheet: tokens, base rules and buttons. Copy it as is.
   --ring-primary: var(--accent);
 
   /* Danger and warning */
-  --danger: #f7525f;
-  --danger-hover: #e5404d;
-  --danger-disabled: #ffc9c9;
-  --danger-disabled-foreground: #ffa2a2;
-  --danger-ring: #ffc9c9;
+  --danger: var(--negative);
+  --danger-hover: color-mix(in srgb, var(--danger) 90%, black);
+  --danger-disabled: color-mix(in srgb, var(--danger) 25%, var(--surface-primary));
+  --danger-disabled-foreground: color-mix(in srgb, var(--danger) 65%, var(--surface-primary));
+  --danger-ring: color-mix(in srgb, var(--danger) 25%, var(--surface-primary));
   --danger-foreground: #ffffff;
   --warning: #ff6900;
   --warning-hover: #e05c00;
   --warning-foreground: #ffffff;
-  --warning-subtle: #ffedd4;
+  --warning-subtle: color-mix(in srgb, var(--warning) 12%, var(--surface-primary));
 
   /* Inverse button and pricing */
   --button-inverse-bg: #0b110d;
@@ -339,26 +332,26 @@ The complete website stylesheet: tokens, base rules and buttons. Copy it as is.
   --text-plan-plus: #1f6fc1;
   --text-plan-pro: #9a6200;
   --text-plan-ultra: #7a3fc4;
-  --text-plan-price-free: #007d54;
+  --text-plan-price-free: var(--text-positive);
 
   /* Positive and negative */
-  --positive: #55b891;
-  --positive-subtle: #e5f8ef;
-  --negative: #b95d6f;
-  --negative-subtle: #f6e3e7;
+  --positive: #089981;
+  --positive-subtle: color-mix(in srgb, var(--positive) 12%, var(--surface-primary));
+  --negative: #F7525F;
+  --negative-subtle: color-mix(in srgb, var(--negative) 12%, var(--surface-primary));
 
   /* Accent palette */
   --indigo: #615fff;
-  --indigo-subtle: #e0e7ff;
+  --indigo-subtle: color-mix(in srgb, var(--indigo) 12%, var(--surface-primary));
   --purple: #ad46ff;
-  --purple-subtle: #f3e8ff;
+  --purple-subtle: color-mix(in srgb, var(--purple) 12%, var(--surface-primary));
 
   /* Color choices */
   --swatch-gray: #6b7280;
   --swatch-blue: #335cff;
   --swatch-orange: #ff7a45;
-  --swatch-red: #fb3748;
-  --swatch-green: #18b66a;
+  --swatch-red: var(--negative);
+  --swatch-green: var(--text-positive);
   --swatch-amber: #f5a623;
   --swatch-violet: #7c4dff;
   --swatch-sky: #45b8f2;
@@ -374,14 +367,6 @@ The complete website stylesheet: tokens, base rules and buttons. Copy it as is.
   --radius-2xl: 10px;
   --radius-full: 9999px;
   --radius-circle: 50%;
-
-  /* Typography */
-  --font-sans: "TWK Lausanne", sans-serif;
-  --font-mono: "Geist Mono", monospace;
-  --font-weight-normal: 400;
-  --font-weight-emphasis: 700;
-  --font-weight-strong: 700;
-  --font-feature-tabular-numerals: "tnum";
 }
 
 .dark {
@@ -404,8 +389,6 @@ The complete website stylesheet: tokens, base rules and buttons. Copy it as is.
   --text-secondary: #aaaaaa;
   --text-tertiary: #777777;
   --text-dim: #777777;
-  --text-positive: #3cc981;
-  --text-danger: #ffa2a2;
   --text-warning: #ffb86a;
 
   /* Interaction fills */
@@ -421,12 +404,12 @@ The complete website stylesheet: tokens, base rules and buttons. Copy it as is.
   --accent-subtle: color-mix(in srgb, var(--accent) 22%, var(--surface-primary));
 
   /* Danger and warning */
-  --danger-hover: #f96a75;
-  --danger-disabled: #6b3135;
-  --danger-disabled-foreground: #d0646c;
-  --danger-ring: #c10007;
+  --danger-hover: color-mix(in srgb, var(--danger) 85%, white);
+  --danger-disabled: color-mix(in srgb, var(--danger) 35%, var(--surface-primary));
+  --danger-disabled-foreground: color-mix(in srgb, var(--danger) 70%, var(--surface-primary));
+  --danger-ring: color-mix(in srgb, var(--danger) 45%, var(--surface-primary));
   --warning-hover: #ff7b1f;
-  --warning-subtle: #7e2a0c;
+  --warning-subtle: color-mix(in srgb, var(--warning) 20%, var(--surface-primary));
 
   /* Inverse button and pricing */
   --button-inverse-bg: #ffffff;
@@ -436,15 +419,14 @@ The complete website stylesheet: tokens, base rules and buttons. Copy it as is.
   --text-plan-plus: #68a5df;
   --text-plan-pro: #d4a65a;
   --text-plan-ultra: #b48ae6;
-  --text-plan-price-free: #00c987;
 
   /* Positive and negative */
-  --positive-subtle: #142a21;
-  --negative-subtle: #2e171c;
+  --positive-subtle: color-mix(in srgb, var(--positive) 20%, var(--surface-primary));
+  --negative-subtle: color-mix(in srgb, var(--negative) 20%, var(--surface-primary));
 
   /* Accent palette */
-  --indigo-subtle: #312c85;
-  --purple-subtle: #59168b;
+  --indigo-subtle: color-mix(in srgb, var(--indigo) 20%, var(--surface-primary));
+  --purple-subtle: color-mix(in srgb, var(--purple) 20%, var(--surface-primary));
 }
 
 /* Base rules */
@@ -452,8 +434,6 @@ The complete website stylesheet: tokens, base rules and buttons. Copy it as is.
 body {
   background: var(--surface-primary);
   color: var(--text-primary);
-  font-family: var(--font-sans);
-  font-weight: var(--font-weight-normal);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -464,6 +444,11 @@ body {
 html { scrollbar-width: thin; scrollbar-color: var(--text-secondary) var(--surface-primary); }
 @media (prefers-reduced-motion: reduce) {
   *, ::before, ::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}
+
+/* Alerts and tags keep their text at full opacity, with no border. */
+.status-tint {
+  background-color: var(--status-fill);
 }
 
 /* Buttons: six variants (default, secondary, inverse, accent, danger, ghost) and sizes. */
@@ -478,7 +463,6 @@ html { scrollbar-width: thin; scrollbar-color: var(--text-secondary) var(--surfa
   border: var(--border-width) solid transparent;
   border-radius: var(--radius-df);
   font-size: 14px;
-  font-weight: var(--font-weight-normal);
   line-height: 16px;
   white-space: nowrap;
   user-select: none;
