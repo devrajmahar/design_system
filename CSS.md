@@ -53,7 +53,7 @@ tokens outside this block.
   --disabled-bg: #f0f0f0;
 
   /* Primary and focus */
-  --primary: #0066ff;
+  --primary: #2563eb;
   --primary-hover: color-mix(in srgb, var(--primary) 80%, transparent);
   --primary-active: #0050b2;
   --primary-disabled: color-mix(in srgb, var(--primary) 30%, var(--surface-primary));
@@ -446,7 +446,7 @@ footprint tokens):
 
 | Token | Light | Dark | Use |
 |---|---|---|---|
-| `--primary` | `#0066ff` | `#0066ff` | Brand blue: primary buttons, links, active underline tab, highlights. |
+| `--primary` | `#2563eb` | `#2563eb` | Brand blue: primary buttons, links, active underline tab, highlights. |
 | `--primary-hover` | `color-mix(in srgb, var(--primary) 80%, transparent)` | `color-mix(in srgb, var(--primary) 80%, transparent)` | Hover fill of `primary` buttons; link hover. |
 | `--primary-active` | `#0050b2` | `#0050b2` | Pressed fill of `primary` buttons; pressed `primary-hollow`; link press. |
 | `--primary-disabled` | `color-mix(in srgb, var(--primary) 30%, var(--surface-primary))` | `color-mix(in srgb, var(--primary) 35%, var(--surface-primary))` | Disabled fill for `primary` and `primary-hollow` buttons. |

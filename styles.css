@@ -33,7 +33,7 @@
   --disabled-bg: #f0f0f0;
 
   /* Primary and focus */
-  --primary: #0066ff;
+  --primary: #2563eb;
   --primary-hover: color-mix(in srgb, var(--primary) 80%, transparent);
   --primary-active: #0050b2;
   --primary-disabled: color-mix(in srgb, var(--primary) 30%, var(--surface-primary));
