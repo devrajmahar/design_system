@@ -108,7 +108,7 @@ copyButton?.addEventListener('click', async () => {
 
 function refreshTokenValues() {
   const style = getComputedStyle(document.documentElement);
-  $$('[data-panel="Tokens"] [title^="--"], [data-panel="Accent"] [title^="--"]').forEach(label => {
+  $$('[data-panel="Tokens"] [title^="--"], [data-panel="Primary"] [title^="--"]').forEach(label => {
     const token = label.title.slice(2);
     const value = style.getPropertyValue(`--${token}`).trim();
     const row = label.parentElement;
@@ -161,8 +161,6 @@ if (iconPanel) {
     iconButtons.forEach(other => {
       const active = other === button;
       other.setAttribute('aria-pressed', String(active));
-      other.classList.toggle('bg-active-bg', active);
-      other.classList.toggle('bg-surface-primary', !active);
     });
     if (selectedLabel) selectedLabel.textContent = `${button.getAttribute('aria-label').replace('Hugeicons ', 'Hugeicons · ').replace('Solar Bold ', 'Solar Bold · ')}`;
   }));
@@ -176,7 +174,7 @@ if (dashboard) {
       const active = other === button;
       other.classList.toggle('bg-hover-bg', active);
       other.classList.toggle('font-medium', active);
-      other.classList.toggle('text-text-default', active);
+      other.classList.toggle('text-text-primary', active);
       other.classList.toggle('text-text-secondary', !active);
     });
   }));
@@ -369,7 +367,7 @@ async function runChecks() {
     for (const group of [...new Set(checks.map(check => check.group))]) {
       const section = document.createElement('div');
       const title = document.createElement('p');
-      title.className = 'mb-2 text-xs font-medium uppercase tracking-wider text-text-secondary';
+      title.className = 'mb-2 text-xs font-medium uppercase tracking-wider text-text-primary';
       title.textContent = group;
       const list = document.createElement('ul');
       list.className = 'divide-y rounded-xl border';
@@ -377,7 +375,7 @@ async function runChecks() {
         const item = document.createElement('li');
         item.className = 'flex gap-2.5 px-3 py-2';
         const mark = document.createElement('span');
-        mark.className = `inline-grid size-4 shrink-0 place-items-center rounded-circle text-[10px] font-medium ${check.ok ? 'bg-positive text-surface-primary' : 'bg-danger text-danger-foreground'}`;
+        mark.className = `inline-grid size-4 shrink-0 place-items-center rounded-full text-[10px] font-medium ${check.ok ? 'bg-positive text-surface-primary' : 'bg-danger text-danger-foreground'}`;
         mark.textContent = check.ok ? '✓' : '✕';
         mark.setAttribute('aria-label', check.ok ? 'pass' : 'fail');
         const details = document.createElement('div');
