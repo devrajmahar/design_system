@@ -404,7 +404,7 @@ $('#rerun-checks')?.addEventListener('click', runChecks);
 $$('.ui-dropdown').forEach(dropdown => {
   const trigger = $('[aria-haspopup="menu"]', dropdown);
   const menu = $('[role="menu"]', dropdown);
-  const items = $$('[role^="menuitem"]', menu);
+  const items = $$('[role^="menuitem"]:not([aria-disabled="true"])', menu);
   const label = $('[data-popup-label]', trigger);
   const isOpen = () => !menu.hidden;
   menu.tabIndex = -1;
@@ -458,17 +458,3 @@ $$('.ui-dropdown').forEach(dropdown => {
 
 updateEditor();
 applyTheme();
-// Token target: Platform (trading terminal) or Website (landing pages).
-const targetSelect = $('#token-target');
-const TARGET_KEY = 'theme-studio-target';
-function applyTarget(target) {
-  if (target === 'web') document.documentElement.dataset.tokenTarget = 'web';
-  else delete document.documentElement.dataset.tokenTarget;
-  if (targetSelect) targetSelect.value = target === 'web' ? 'web' : 'platform';
-  refreshTokenValues();
-}
-targetSelect?.addEventListener('change', () => {
-  localStorage.setItem(TARGET_KEY, targetSelect.value);
-  applyTarget(targetSelect.value);
-});
-applyTarget(localStorage.getItem(TARGET_KEY));

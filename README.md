@@ -24,13 +24,11 @@ You can also place these files on any static host. Keep `index.html`, `styles.cs
 
 ## Edit the theme
 
-- [CSS.md](CSS.md) is the design system specification: every token, its light and dark value, and the rules for using them. When the CSS and CSS.md disagree, CSS.md wins.
-- [platform-CSS.md](platform-CSS.md) and [website-CSS.md](website-CSS.md) are CSS.md narrowed to one place each (rules, tokens, buttons; the platform also has the order book and footprint, the website also has typography) with that place's complete CSS at the end. Give an agent only the file for the place it works on. When CSS.md changes, update them to match.
-- The token blocks follow CSS.md's token tables and live in five places that must match: the token section of `styles.css`, the `#live-theme` style and the `#theme-css` textarea in `index.html` (the editor's reset value), and the CSS at the end of `platform-CSS.md` and `website-CSS.md`.
+- [CSS.md](CSS.md) is the single design system specification and primary CSS used everywhere: every token, its light and dark value, the rules for using them, and the complete stylesheet. When the CSS and CSS.md disagree, CSS.md wins.
+- The token blocks follow CSS.md's token tables and live in four places that must match: `CSS.md`, the token section of `styles.css`, and the `#live-theme` style and `#theme-css` textarea in `index.html` (the editor's reset value).
 - Edit the CSS variables in the **Live CSS editor** to preview changes immediately, then use **Copy CSS** to save them. **Reset** returns to the CSS.md values.
-- `--text-default` is the native app's content text; website copy uses `--text-primary`. The **Platform / Website** switch in the header points `--text-default` at `--text-primary` so you can preview website text and icons. `--surface-backdrop` is native-only.
 - Buttons use the seven CSS.md variants as plain CSS classes: `button` plus `button-default`, `button-secondary`, `button-inverse`, `button-primary`, `button-primary-hollow`, `button-danger` or `button-ghost`, and an optional size (`button-sm`, `button-lg`, `button-icon-sm`, `button-icon`, `button-icon-lg`).
-- The order book and the footprint chart share one CSS.md configuration: flat fills at 0.6 opacity with no borders, built from existing tokens (no order book or footprint tokens). Only sizing differs between them. The website's order books are hard-coded in the website and are not part of this system.
+- The order book and the footprint chart share one CSS.md configuration: flat fills at 0.6 opacity with no borders, built from existing tokens (no order book or footprint tokens). Only sizing differs between them.
 - `styles.css` contains the compiled utility styles and component rules from the previous Tailwind setup, renamed to the CSS.md tokens. It is committed, so running the site needs no build step. Edit this file directly when changing component styles or adding utility classes.
 - `app.js` handles tabs, the light/dark toggle, editor, form, icons, dashboard navigation, order books, and trading panel. `brand-checks.js` validates the included brand assets.
 
