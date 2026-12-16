@@ -24,7 +24,7 @@ tokens outside this block.
 :root {
   /* Surfaces */
   --surface-primary: #ffffff;
-  --surface-secondary: #eeeeee;
+  --surface-secondary: #f5f5f5;
   --surface-control: #f5f6f7;
 
   /* Borders */
@@ -119,8 +119,8 @@ tokens outside this block.
 
 .dark {
   /* Surfaces */
-  --surface-primary: #000000;
-  --surface-secondary: #1c1c1c;
+  --surface-primary: #141414;
+  --surface-secondary: #2e2e2e;
   --surface-control: #191917;
 
   /* Borders */
@@ -205,7 +205,7 @@ tokens outside this block.
    - On `--surface-secondary`: use `--border-secondary` (hover: `--border-secondary-hover`),
      `--hover-bg-secondary`, and `--active-bg-secondary`.
    - **Controls inside a `--surface-secondary` surface** (e.g. a Cancel button inside a secondary
-     dialog, or menu rows inside a popover) must use secondary variants/fills (`.button-secondary`,
+     dialog) must use secondary variants/fills (`.button-secondary`,
      `--hover-bg-secondary`, `--active-bg-secondary`), not primary-surface controls.
    - **Nested visuals** inside a `--surface-secondary` card (charts, tiles, chips, inner boxes) sit
      on `--surface-primary` so they separate cleanly from the card.
@@ -319,12 +319,12 @@ Seven button variants, and no others. All buttons share: `1px` (`--border-width`
 
 ## 6. Dropdowns, Menus & Popovers
 
-- **Container (`.ui-popover`, `.ui-menu`)**: `--surface-secondary` fill, `--border-secondary` `1px`
+- **Dropdown and popup menus (`.ui-menu`)**: `--surface-primary` fill, `--border-primary` `1px`
   border, `--radius-xl` (`6px`) corners, no shadow. Split menu groups/panels with `--border-primary`.
 - **Menu rows (`.ui-menu-item`, icon + label)**:
   - **Rest**: both text AND icon sit on `--text-secondary` (`svg` uses `currentColor`).
-  - **Hover / Focus**: `--hover-bg-secondary` fill and both text AND icon turn `--text-primary`.
-  - **Active press**: `--active-bg-secondary` fill and `--text-primary`.
+  - **Hover / Focus**: `--hover-bg` fill and both text AND icon turn `--text-primary`.
+  - **Active press**: `--active-bg` fill and `--text-primary`.
   - **Checked (`aria-checked="true"`)**: `--text-primary` text and checkmark.
   - **Disabled (`aria-disabled="true"` / `:disabled`)**: both text AND icon sit on `--text-tertiary`
     with `cursor: not-allowed`, no hover fill, and skipped by keyboard/click handlers.
@@ -418,8 +418,8 @@ footprint tokens):
 
 | Token | Light | Dark | Use |
 |---|---|---|---|
-| `--surface-primary` | `#ffffff` | `#000000` | Page background, primary cards, inner tiles inside secondary cards. |
-| `--surface-secondary` | `#eeeeee` | `#1c1c1c` | Raised cards, sidebars, panels, dialogs, popovers, menus, inputs, secondary buttons. |
+| `--surface-primary` | `#ffffff` | `#141414` | Page background, menus, primary cards, inner tiles inside secondary cards. |
+| `--surface-secondary` | `#f5f5f5` | `#2e2e2e` | Raised cards, sidebars, panels, dialogs, popovers, inputs, secondary buttons. |
 | `--surface-control` | `#f5f6f7` | `#191917` | Active segment of a segmented control. |
 
 ### Borders
@@ -429,7 +429,7 @@ footprint tokens):
 | `--border-width` | `1px` | `1px` | Every border. Always `1px`. |
 | `--border-primary` | `#c3c3c3` | `#333333` | Edge of anything on `surface-primary` and all dividers, separators, and list rules. |
 | `--border-primary-hover` | `#9b9b9b` | `#444444` | Hover / active / open state of a `border-primary` edge. |
-| `--border-secondary` | `#c3c3c3` | `#555555` | Edge of anything on `surface-secondary` (secondary buttons, inputs, menus, dialogs, link cards). |
+| `--border-secondary` | `#c3c3c3` | `#555555` | Edge of anything on `surface-secondary` (secondary buttons, inputs, dialogs, link cards). |
 | `--border-secondary-hover` | `#8a8a8a` | `#888888` | Hover / active / open state of a `border-secondary` edge. |
 
 ### Interaction Fills
@@ -438,7 +438,7 @@ footprint tokens):
 |---|---|---|---|
 | `--hover-bg` | `#f2f2f2` | `#272727` | Hover fill on `surface-primary` (buttons, tabs, icon tiles, rows). |
 | `--active-bg` | `#ebebeb` | `#2e2e2e` | Press / open / active fill on `surface-primary` (and active track tab). |
-| `--hover-bg-secondary` | `#dcdcdc` | `#262626` | Hover fill on `surface-secondary` (secondary buttons, menu rows, sidebar nav). |
+| `--hover-bg-secondary` | `#dcdcdc` | `#262626` | Hover fill on `surface-secondary` (secondary buttons, sidebar nav). |
 | `--active-bg-secondary` | `#d0d0d0` | `#303030` | Press / open / active fill on `surface-secondary`. |
 | `--disabled-bg` | `#f0f0f0` | `#1e1e1e` | Fill of disabled inputs and locked form controls. |
 
@@ -548,7 +548,7 @@ html { scrollbar-width: thin; scrollbar-color: var(--text-secondary) var(--surfa
 }
 
 /* On --surface-secondary, map hover/active interaction fills to the secondary surface tokens. */
-:is(.ui-menu, .button-secondary, input.bg-surface-secondary) {
+:is(.button-secondary, input.bg-surface-secondary) {
   --hover-bg: var(--hover-bg-secondary);
   --active-bg: var(--active-bg-secondary);
 }
@@ -572,13 +572,15 @@ html { scrollbar-width: thin; scrollbar-color: var(--text-secondary) var(--surfa
   color: #222222;
 }
 
-/* Popovers & dropdown menus: --surface-secondary fill, --border-secondary edge, --radius-xl. */
+/* Non-menu popovers: --surface-secondary fill, --border-secondary edge, --radius-xl. */
 .ui-popover {
   background-color: var(--surface-secondary);
   color: var(--text-primary);
   border: var(--border-width) solid var(--border-secondary);
 }
 .ui-menu {
+  background-color: var(--surface-primary);
+  border: var(--border-width) solid var(--border-primary);
   display: flex;
   flex-direction: column;
   padding: 4px;

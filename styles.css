@@ -4,7 +4,7 @@
 :root {
   /* Surfaces */
   --surface-primary: #ffffff;
-  --surface-secondary: #eeeeee;
+  --surface-secondary: #f5f5f5;
   --surface-control: #f5f6f7;
 
   /* Borders */
@@ -99,8 +99,8 @@
 
 .dark {
   /* Surfaces */
-  --surface-primary: #000000;
-  --surface-secondary: #1c1c1c;
+  --surface-primary: #141414;
+  --surface-secondary: #2e2e2e;
   --surface-control: #191917;
 
   /* Borders */
@@ -240,7 +240,7 @@ html{--lightningcss-light:initial;--lightningcss-dark: ;color-scheme:light;scrol
 .ticket-field input[type="number"]::-webkit-inner-spin-button,
 .ticket-field input[type="number"]::-webkit-outer-spin-button { appearance: none; margin: 0; }
 .ticket-field input:disabled { color: var(--text-tertiary); }
-.ticket-field option { background: var(--surface-secondary); color: var(--text-primary); }
+.ticket-field option { background: var(--surface-primary); color: var(--text-primary); }
 .ticket-select { position: relative; padding-right: 24px; cursor: pointer; }
 .ticket-select select { cursor: pointer; }
 /* Dropdowns are secondary buttons: hover strengthens the border to --border-secondary-hover.
@@ -378,8 +378,11 @@ html{--lightningcss-light:initial;--lightningcss-dark: ;color-scheme:light;scrol
   .ticket-btn, .ticket-switch, .ticket-switch > span { transition: none; }
 }
 
-/* Dropdown and popup menus share the .ui-popover fill and edge with dialogs and split grouped content
-   with --border-primary rules. Menus and panels use --radius-xl; their rows use --radius-df. */
+/* Dropdown and popup menus use the primary surface, including their row interactions. */
+.ui-menu {
+  background-color: var(--surface-primary);
+  border: var(--border-width) solid var(--border-primary);
+}
 .ui-popup-stage { min-height: 24rem; }
 .ui-popup {
   width: 16rem;
@@ -441,7 +444,7 @@ html{--lightningcss-light:initial;--lightningcss-dark: ;color-scheme:light;scrol
 }
 
 /* On --surface-secondary, point --hover-bg and --active-bg at the flat secondary interaction tokens. */
-:is(.ui-menu, .button-secondary, .ticket-field, .ticket-select, [data-panel="Dashboard"] aside, input.bg-surface-secondary) {
+:is(.button-secondary, .ticket-field, .ticket-select, [data-panel="Dashboard"] aside, input.bg-surface-secondary) {
   --hover-bg: var(--hover-bg-secondary);
   --active-bg: var(--active-bg-secondary);
 }
