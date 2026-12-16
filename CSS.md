@@ -25,14 +25,13 @@ tokens outside this block.
   /* Surfaces */
   --surface-primary: #ffffff;
   --surface-secondary: #f5f5f5;
-  --surface-control: #f5f6f7;
 
   /* Borders */
   --border-width: 1px;
   --border-primary: #c3c3c3;
   --border-primary-hover: #9b9b9b;
   --border-secondary: #c3c3c3;
-  --border-secondary-hover: #8a8a8a;
+  --border-secondary-hover: #a3a3a3;
 
   /* Text */
   --text-primary: #222222;
@@ -48,8 +47,8 @@ tokens outside this block.
   /* Interaction fills */
   --hover-bg: #f2f2f2;
   --active-bg: #ebebeb;
-  --hover-bg-secondary: #dcdcdc;
-  --active-bg-secondary: #d0d0d0;
+  --hover-bg-secondary: #e8e8e8;
+  --active-bg-secondary: #dedede;
   --disabled-bg: #f0f0f0;
 
   /* Primary and focus */
@@ -67,15 +66,15 @@ tokens outside this block.
   --danger-disabled: color-mix(in srgb, var(--danger) 25%, var(--surface-primary));
   --danger-disabled-foreground: color-mix(in srgb, var(--danger) 65%, var(--surface-primary));
   --danger-ring: color-mix(in srgb, var(--danger) 25%, var(--surface-primary));
-  --danger-foreground: #ffffff;
+  --danger-foreground: var(--text-inverse);
   --warning: #ff6900;
   --warning-hover: #e05c00;
-  --warning-foreground: #ffffff;
+  --warning-foreground: var(--text-inverse);
   --warning-subtle: color-mix(in srgb, var(--warning) 12%, var(--surface-primary));
 
   /* Inverse button */
   --button-inverse-bg: #0b110d;
-  --button-inverse-text: #ffffff;
+  --button-inverse-text: var(--text-inverse);
   --button-inverse-hover: #252d2b;
 
   /* Tones */
@@ -121,13 +120,12 @@ tokens outside this block.
   /* Surfaces */
   --surface-primary: #141414;
   --surface-secondary: #2e2e2e;
-  --surface-control: #191917;
 
   /* Borders */
   --border-primary: #333333;
   --border-primary-hover: #444444;
   --border-secondary: #555555;
-  --border-secondary-hover: #888888;
+  --border-secondary-hover: #666666;
 
   /* Text */
   --text-primary: #eeeeee;
@@ -139,8 +137,8 @@ tokens outside this block.
   /* Interaction fills */
   --hover-bg: #272727;
   --active-bg: #2e2e2e;
-  --hover-bg-secondary: #262626;
-  --active-bg-secondary: #303030;
+  --hover-bg-secondary: #3b3b3b;
+  --active-bg-secondary: #444444;
   --disabled-bg: #1e1e1e;
 
   /* Primary and focus */
@@ -246,7 +244,7 @@ Never use pure `#000000` or pure `#ffffff` for primary UI text.
 | `--text-secondary` | `#646465` | `#b5b5b5` | Supporting descriptions, subtitles, captions, placeholders, inactive tabs/nav items, **default icons**, and **resting menu items (icon + text)**. |
 | `--text-dim` | `#808080` | `#8c8c8c` | Small metadata labels, dates, bylines, and unselected segmented controls. |
 | `--text-tertiary` | `#b8b8b8` | `#5c5c5c` | **Disabled text**, **disabled icons**, keyboard shortcuts in menus, and chart axis labels. |
-| `--text-inverse` | `#ffffff` | `#ffffff` | Text and icons on `--primary` fills. |
+| `--text-inverse` | `#ffffff` | `#ffffff` | Pure white for filled button labels, icons, and secondary lines. Keep all three at full opacity on enabled buttons. |
 | `--text-positive` | `var(--positive)` | `var(--positive)` | Gains, positive KPIs, success alerts/tags, `$0` free prices, order book mid price. |
 | `--text-negative` | `var(--negative)` | `var(--negative)` | Losses, negative KPIs, error tags/alerts. |
 | `--text-danger` | `var(--text-negative)` | `var(--text-negative)` | Destructive menu items, danger text buttons, inline form validation errors. |
@@ -348,9 +346,9 @@ Seven button variants, and no others. All buttons share: `1px` (`--border-width`
 - **Sidebar / list navigation (icon + label)**: Inactive items sit on `--text-secondary`; hover and
   active items turn `--text-primary` with `--hover-bg` (`--hover-bg-secondary` when inside a
   `--surface-secondary` sidebar), and active items switch to Medium (`500`).
-- **Segmented controls**: `--border-primary` frame, `4px` padding, `--radius-df`; selected segment
-  uses `--surface-control` + `--text-primary`, unselected segments use `--text-dim` turning
-  `--text-primary` on hover.
+- **Segmented controls**: `--border-primary` frame, `4px` padding, `--radius-df`. Unselected segments
+  use `--text-dim`. Hover uses `--hover-bg`, while pressed and selected segments use
+  `--active-bg`. All three interaction states use `--text-primary`.
 
 ---
 
@@ -420,7 +418,6 @@ footprint tokens):
 |---|---|---|---|
 | `--surface-primary` | `#ffffff` | `#141414` | Page background, menus, primary cards, inner tiles inside secondary cards. |
 | `--surface-secondary` | `#f5f5f5` | `#2e2e2e` | Raised cards, sidebars, panels, dialogs, popovers, inputs, secondary buttons. |
-| `--surface-control` | `#f5f6f7` | `#191917` | Active segment of a segmented control. |
 
 ### Borders
 
@@ -430,7 +427,7 @@ footprint tokens):
 | `--border-primary` | `#c3c3c3` | `#333333` | Edge of anything on `surface-primary` and all dividers, separators, and list rules. |
 | `--border-primary-hover` | `#9b9b9b` | `#444444` | Hover / active / open state of a `border-primary` edge. |
 | `--border-secondary` | `#c3c3c3` | `#555555` | Edge of anything on `surface-secondary` (secondary buttons, inputs, dialogs, link cards). |
-| `--border-secondary-hover` | `#8a8a8a` | `#888888` | Hover / active / open state of a `border-secondary` edge. |
+| `--border-secondary-hover` | `#a3a3a3` | `#666666` | Hover / active / open state of a `border-secondary` edge. |
 
 ### Interaction Fills
 
@@ -438,8 +435,8 @@ footprint tokens):
 |---|---|---|---|
 | `--hover-bg` | `#f2f2f2` | `#272727` | Hover fill on `surface-primary` (buttons, tabs, icon tiles, rows). |
 | `--active-bg` | `#ebebeb` | `#2e2e2e` | Press / open / active fill on `surface-primary` (and active track tab). |
-| `--hover-bg-secondary` | `#dcdcdc` | `#262626` | Hover fill on `surface-secondary` (secondary buttons, sidebar nav). |
-| `--active-bg-secondary` | `#d0d0d0` | `#303030` | Press / open / active fill on `surface-secondary`. |
+| `--hover-bg-secondary` | `#e8e8e8` | `#3b3b3b` | Hover fill on `surface-secondary` (secondary buttons, sidebar nav). |
+| `--active-bg-secondary` | `#dedede` | `#444444` | Press / open / active fill on `surface-secondary`. |
 | `--disabled-bg` | `#f0f0f0` | `#1e1e1e` | Fill of disabled inputs and locked form controls. |
 
 ### Primary & Focus
@@ -463,10 +460,10 @@ footprint tokens):
 | `--danger-disabled` | `color-mix(in srgb, var(--danger) 25%, var(--surface-primary))` | `color-mix(in srgb, var(--danger) 35%, var(--surface-primary))` | Disabled danger button fill. |
 | `--danger-disabled-foreground` | `color-mix(in srgb, var(--danger) 65%, var(--surface-primary))` | `color-mix(in srgb, var(--danger) 70%, var(--surface-primary))` | Text on disabled danger fill. |
 | `--danger-ring` | `color-mix(in srgb, var(--danger) 25%, var(--surface-primary))` | `color-mix(in srgb, var(--danger) 45%, var(--surface-primary))` | `3px` invalid-field halo. |
-| `--danger-foreground` | `#ffffff` | `#ffffff` | Text on danger fill. |
+| `--danger-foreground` | `var(--text-inverse)` | `var(--text-inverse)` | Text on danger fill. |
 | `--warning` | `#ff6900` | `#ff6900` | Warning fills and indicators. |
 | `--warning-hover` | `#e05c00` | `#ff7b1f` | Hover of warning fill. |
-| `--warning-foreground` | `#ffffff` | `#ffffff` | Text on warning fill. |
+| `--warning-foreground` | `var(--text-inverse)` | `var(--text-inverse)` | Text on warning fill. |
 | `--warning-subtle` | `color-mix(in srgb, var(--warning) 12%, var(--surface-primary))` | `color-mix(in srgb, var(--warning) 20%, var(--surface-primary))` | Warning alert/tag background. |
 
 ### Inverse Button
@@ -474,7 +471,7 @@ footprint tokens):
 | Token | Light | Dark | Use |
 |---|---|---|---|
 | `--button-inverse-bg` | `#0b110d` | `#ffffff` | Inverse button rest fill and border. |
-| `--button-inverse-text` | `#ffffff` | `#000000` | Text on inverse fill. |
+| `--button-inverse-text` | `var(--text-inverse)` | `#000000` | Text on inverse fill. |
 | `--button-inverse-hover` | `#252d2b` | `#eeeeee` | Reserved (`.button-inverse` goes hollow on hover). |
 
 ### Tones, Positive / Negative & Feature Palette

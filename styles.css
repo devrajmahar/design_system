@@ -5,14 +5,13 @@
   /* Surfaces */
   --surface-primary: #ffffff;
   --surface-secondary: #f5f5f5;
-  --surface-control: #f5f6f7;
 
   /* Borders */
   --border-width: 1px;
   --border-primary: #c3c3c3;
   --border-primary-hover: #9b9b9b;
   --border-secondary: #c3c3c3;
-  --border-secondary-hover: #8a8a8a;
+  --border-secondary-hover: #a3a3a3;
 
   /* Text */
   --text-primary: #222222;
@@ -28,8 +27,8 @@
   /* Interaction fills */
   --hover-bg: #f2f2f2;
   --active-bg: #ebebeb;
-  --hover-bg-secondary: #dcdcdc;
-  --active-bg-secondary: #d0d0d0;
+  --hover-bg-secondary: #e8e8e8;
+  --active-bg-secondary: #dedede;
   --disabled-bg: #f0f0f0;
 
   /* Primary and focus */
@@ -47,15 +46,15 @@
   --danger-disabled: color-mix(in srgb, var(--danger) 25%, var(--surface-primary));
   --danger-disabled-foreground: color-mix(in srgb, var(--danger) 65%, var(--surface-primary));
   --danger-ring: color-mix(in srgb, var(--danger) 25%, var(--surface-primary));
-  --danger-foreground: #ffffff;
+  --danger-foreground: var(--text-inverse);
   --warning: #ff6900;
   --warning-hover: #e05c00;
-  --warning-foreground: #ffffff;
+  --warning-foreground: var(--text-inverse);
   --warning-subtle: color-mix(in srgb, var(--warning) 12%, var(--surface-primary));
 
   /* Inverse button */
   --button-inverse-bg: #0b110d;
-  --button-inverse-text: #ffffff;
+  --button-inverse-text: var(--text-inverse);
   --button-inverse-hover: #252d2b;
 
   /* Tones */
@@ -101,13 +100,12 @@
   /* Surfaces */
   --surface-primary: #141414;
   --surface-secondary: #2e2e2e;
-  --surface-control: #191917;
 
   /* Borders */
   --border-primary: #333333;
   --border-primary-hover: #444444;
   --border-secondary: #555555;
-  --border-secondary-hover: #888888;
+  --border-secondary-hover: #666666;
 
   /* Text */
   --text-primary: #eeeeee;
@@ -119,8 +117,8 @@
   /* Interaction fills */
   --hover-bg: #272727;
   --active-bg: #2e2e2e;
-  --hover-bg-secondary: #262626;
-  --active-bg-secondary: #303030;
+  --hover-bg-secondary: #3b3b3b;
+  --active-bg-secondary: #444444;
   --disabled-bg: #1e1e1e;
 
   /* Primary and focus */
@@ -295,9 +293,7 @@ html{--lightningcss-light:initial;--lightningcss-dark: ;color-scheme:light;scrol
 /* Two equal columns: Broker / Account, Cancel all / Flatten. */
 .ticket-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
 .ticket-pair > .button { width: 100%; }
-/* Order type: a segmented control (CSS.md, Buttons): --border-primary frame, 4px padding, --radius-df;
-   the selected segment is --surface-control with --text-primary, the others --text-dim, turning
-   --text-primary on hover. */
+/* Order type segments use the primary surface interaction fills. */
 .ticket-types {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -314,8 +310,9 @@ html{--lightningcss-light:initial;--lightningcss-dark: ;color-scheme:light;scrol
   cursor: pointer;
   transition: color 150ms, background-color 150ms;
 }
-.ticket-types button:hover { color: var(--text-primary); }
-.ticket-types button[aria-checked="true"] { background: var(--surface-control); color: var(--text-primary); }
+.ticket-types button:hover { background: var(--hover-bg); color: var(--text-primary); }
+.ticket-types button:active,
+.ticket-types button[aria-checked="true"] { background: var(--active-bg); color: var(--text-primary); }
 .ticket-types button:focus-visible { outline: var(--border-width) solid var(--ring-primary); outline-offset: calc(var(--border-width) * -1); }
 .ticket-field[hidden] { display: none; }
 .ticket-quick button { width: auto; padding: 0 4px; color: var(--text-secondary); font-size: 11px; }
@@ -332,7 +329,7 @@ html{--lightningcss-light:initial;--lightningcss-dark: ;color-scheme:light;scrol
   cursor: pointer;
   transition: color 150ms, background-color 150ms, border-color 150ms;
 }
-.ticket-btn small { font-size: 11px; line-height: 12px; opacity: 0.8; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ticket-btn small { font-size: 11px; line-height: 12px; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .ticket-btn:focus-visible { border-color: var(--ring-primary); outline: none; }
 .ticket-btn:disabled { opacity: 0.4; cursor: not-allowed; }
 /* Buy = primary button: hover --primary-hover, press --primary-active. */
