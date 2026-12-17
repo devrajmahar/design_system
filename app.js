@@ -233,13 +233,15 @@ if (ticket) {
   const status = $('[data-ticket-status]', ticket);
   const ocoSwitch = $('[data-ticket-oco]', ticket);
   const ocoFields = $('[data-ticket-oco-fields]', ticket);
-  const ticksInput = $('[data-ticket-ticks]', ticket);
+  const template = $('[data-template]', ticket);
+  const units = $('.ticket-units', ticket);
+  const sides = $$('[data-side]', ticket);
   let position = -1;
   let pnl = 12.5;
   let daily = 0;
   let working = 0;
   const quantity = () => Math.max(1, Math.floor(Number(qtyInput.value)) || 1);
-  const money = value => `${value.toFixed(2)} $`;
+  const money = value => `${value < 0 ? "-" : ""}$ ${Math.abs(value).toFixed(2)}`;
   const sign = value => (value > 0 ? 'positive' : value < 0 ? 'negative' : 'zero');
   function render(message) {
     openQty.textContent = String(position);
@@ -257,80 +259,62 @@ if (ticket) {
     pnl = 0;
     position = 0;
   }
+  function updateQuantity() {
+    sides.forEach(button => {
+      const side = button.dataset.side === 'buy' ? 'Buy' : 'Sell';
+      button.firstElementChild.textContent = `${side} ${quantity()}`;
+      button.disabled = !qtyInput.value || !qtyInput.validity.valid;
+    });
+  }
+  qtyInput.addEventListener('input', updateQuantity);
   $$('[data-step]', ticket).forEach(button => button.addEventListener('click', () => {
     qtyInput.value = String(Math.max(1, quantity() + Number(button.dataset.step)));
+    updateQuantity();
   }));
-  qtyInput.addEventListener('change', () => { qtyInput.value = String(quantity()); });
-  $('[data-ticket-ticks-toggle]', ticket).addEventListener('change', event => { ticksInput.disabled = !event.target.checked; });
+  template.addEventListener('change', () => {
+    $('[data-template-note]', ticket).hidden = !template.value;
+    if (template.value) qtyInput.value = template.value;
+    updateQuantity();
+  });
+  $('[data-broker]', ticket).addEventListener('change', event => {
+    const [server, client] = $$('.ticket-radios input', ticket);
+    (event.target.value === 'Practice' ? client : server).checked = true;
+  });
   ocoSwitch.addEventListener('click', () => {
     const on = ocoSwitch.getAttribute('aria-checked') !== 'true';
     ocoSwitch.setAttribute('aria-checked', String(on));
-    ocoFields.disabled = !on;
+    ocoFields.disabled = units.hidden = !on;
   });
-  // Order type picker: Market, Limit, Stop or Stop limit. The price fields appear only when the type
-  // needs them, and the Buy / Sell buttons always spell out what they will send.
-  const MARKETS = {
-    'ES-202612': { bid: 6215.0, tick: 0.25, digits: 2 },
-    'NQ-202612': { bid: 21480.5, tick: 0.25, digits: 2 },
-    'CL-202612': { bid: 68.42, tick: 0.01, digits: 2 },
-  };
-  const symbolSelect = $('[data-ticket-symbol]', ticket);
-  const stopRow = $('[data-ticket-price="stop"]', ticket);
-  const limitRow = $('[data-ticket-price="limit"]', ticket);
-  const stopInput = $('[data-ticket-stop]', ticket);
-  const limitInput = $('[data-ticket-limit]', ticket);
-  const typeButtons = $$('[data-ticket-type]', ticket);
-  let type = 'MKT';
-  const market = () => MARKETS[symbolSelect.value] || MARKETS['ES-202612'];
-  const ask = () => market().bid + market().tick;
-  const price = value => Number(value).toLocaleString('en-US', { minimumFractionDigits: market().digits, maximumFractionDigits: market().digits });
-  function resetPrices() {
-    const m = market();
-    for (const input of [stopInput, limitInput]) input.step = String(m.tick);
-    limitInput.value = m.bid.toFixed(m.digits);
-    stopInput.value = (ask() + m.tick * 4).toFixed(m.digits);
-  }
-  function summary() {
-    if (type === 'MKT') return 'at market';
-    if (type === 'LMT') return `limit ${price(limitInput.value)}`;
-    if (type === 'STP') return `stop ${price(stopInput.value)}`;
-    return `stop lmt ${price(stopInput.value)}`;
-  }
-  function describe() {
-    stopRow.hidden = !type.startsWith('STP');
-    limitRow.hidden = !type.endsWith('LMT');
-    for (const button of $$('[data-ticket-submit]', ticket)) {
-      $('[data-ticket-label]', button).textContent = `${button.dataset.ticketSubmit === 'buy' ? 'Buy' : 'Sell'} ${quantity()}`;
-      $('[data-ticket-summary]', button).textContent = summary();
+  const unitButtons = $$('button', units);
+  unitButtons.forEach((button, index) => button.addEventListener('click', () => {
+    if (button.getAttribute('aria-pressed') === 'true') return;
+    unitButtons.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+    $$('input[type="number"]', ocoFields).forEach((input, leg) => {
+      input.previousElementSibling.textContent = `${leg ? 'TP' : 'SL'} ${button.textContent}`;
+      input.min = input.step = index ? '0.01' : '1';
+      input.value = index ? ['0.10', '0.20'][leg] : ['8', '16'][leg];
+    });
+  }));
+  updateQuantity();
+  render();
+  sides.forEach(button => button.addEventListener('click', () => {
+    if (!template.value && !ocoFields.disabled) {
+      for (const input of $$('input[type="number"]', ocoFields)) {
+        if (!input.reportValidity()) return;
+      }
     }
-  }
-  typeButtons.forEach(button => button.addEventListener('click', () => {
-    type = button.dataset.ticketType;
-    typeButtons.forEach(other => other.setAttribute('aria-checked', String(other === button)));
-    describe();
-  }));
-  $$('[data-ticket-fill]', ticket).forEach(button => button.addEventListener('click', () => {
-    limitInput.value = (button.dataset.ticketFill === 'bid' ? market().bid : ask()).toFixed(market().digits);
-    describe();
-  }));
-  symbolSelect.addEventListener('change', () => { resetPrices(); describe(); });
-  for (const input of [qtyInput, stopInput, limitInput]) input.addEventListener('input', describe);
-  $$('[data-step]', ticket).forEach(button => button.addEventListener('click', describe));
-  $$('[data-ticket-submit]', ticket).forEach(button => button.addEventListener('click', () => {
     const qty = quantity();
-    const side = button.dataset.ticketSubmit === 'buy' ? 'Buy' : 'Sell';
-    if (type !== 'MKT') {
-      working += 1;
-      render(`Working ${side} ${qty} ${summary()}`);
-      return;
-    }
+    const side = button.dataset.side === 'buy' ? 'Buy' : 'Sell';
     const next = position + (side === 'Buy' ? qty : -qty);
-    if (Math.sign(next) !== Math.sign(position)) close();
+    const opening = Math.sign(next) !== Math.sign(position) || Math.abs(next) > Math.abs(position);
+    if (Math.sign(next) !== Math.sign(position)) {
+      working = 0;
+      close();
+    }
     position = next;
-    render(`Filled ${side} ${qty} at market`);
+    if (position && opening && (template.value || !ocoFields.disabled)) working += 2;
+    render(`Filled ${side} MKT ${qty}`);
   }));
-  resetPrices();
-  describe();
   $('[data-ticket-action="cancel"]', ticket).addEventListener('click', () => {
     const cancelled = working;
     working = 0;
